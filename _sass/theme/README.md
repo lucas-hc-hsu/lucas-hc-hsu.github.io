@@ -30,7 +30,7 @@ One look per month for the coming year:
 | March | St. Patrick's Day (聖派翠克節) |
 | April | Easter (復活節) |
 | May | Dragon Boat Festival (端午節) |
-| June | Summer surfing (夏日衝浪) |
+| June | Penguin (企鵝), a personal theme |
 | July | Summer surfing (夏日衝浪) |
 | August | Qixi Festival (七夕) |
 | September | Mid-Autumn Festival (中秋節) |
@@ -38,7 +38,8 @@ One look per month for the coming year:
 | November | Thanksgiving (感恩節) |
 | December | Christmas (聖誕節) |
 
-June and July share a theme on purpose.
+June is the one personal month: instead of a festival or a season it has
+penguins, because June is the site owner's birthday month.
 
 Lunar New Year, Dragon Boat, Qixi and Mid-Autumn are set by the lunar calendar,
 so their Gregorian dates move by weeks from year to year and can cross a month
