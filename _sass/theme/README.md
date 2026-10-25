@@ -32,7 +32,7 @@ One look per month for the coming year:
 | May | Dragon Boat Festival (端午節) |
 | June | Penguin (企鵝), a personal theme |
 | July | Summer surfing (夏日衝浪) |
-| August | Qixi Festival (七夕) |
+| August | Qixi Festival (七夕), the summer night sky (夏夜星空) and the Perseid meteor shower (英仙座流星雨) |
 | September | Mid-Autumn Festival (中秋節) |
 | October | Halloween (萬聖節) |
 | November | Thanksgiving (感恩節) |
@@ -45,6 +45,11 @@ Lunar New Year, Dragon Boat, Qixi and Mid-Autumn are set by the lunar calendar,
 so their Gregorian dates move by weeks from year to year and can cross a month
 boundary. The months above are where they usually fall, not fixed dates. Check
 the actual date for the year before scheduling a switch.
+
+August is the exception that holds still. Its three parts share one sky: Altair
+and Vega, the Cowherd and the Weaver Girl of Qixi, are two stars of the summer
+night, and the Perseids peak around 12 and 13 August every year. So the theme
+fits the whole month even in a year when Qixi itself falls late.
 
 ## Switching themes
 
