@@ -25,18 +25,18 @@ One look per month for the coming year:
 
 | Month | Theme |
 |---|---|
-| January | New Year (新年) |
-| February | Lunar New Year (農曆新年) |
-| March | St. Patrick's Day (聖派翠克節) |
-| April | Easter (復活節) |
-| May | Dragon Boat Festival (端午節) |
-| June | Penguin (企鵝), a personal theme |
-| July | Summer surfing (夏日衝浪) |
-| August | Qixi Festival (七夕), the summer night sky (夏夜星空) and the Perseid meteor shower (英仙座流星雨) |
-| September | Mid-Autumn Festival (中秋節) |
-| October | Halloween (萬聖節) |
-| November | Thanksgiving (感恩節) |
-| December | Christmas (聖誕節) |
+| January | New Year |
+| February | Lunar New Year |
+| March | St. Patrick's Day |
+| April | Easter |
+| May | Dragon Boat Festival |
+| June | Penguin, a personal theme |
+| July | Summer surfing |
+| August | Qixi Festival, the summer night sky and the Perseid meteor shower |
+| September | Mid-Autumn Festival |
+| October | Halloween |
+| November | Thanksgiving |
+| December | Christmas |
 
 June is the one personal month: instead of a festival or a season it has
 penguins, because June is the site owner's birthday month.
