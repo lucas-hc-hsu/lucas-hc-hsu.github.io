@@ -85,7 +85,7 @@
     toggle.innerHTML = ICONS;
 
     var queuedStep = null;
-    // A step asked for during a card animation runs when that animation ends, instead of being dropped.
+    /* A step asked for during a card animation runs when that animation ends, instead of being dropped. */
     function whenIdle(step) { if (busy) queuedStep = step; else step(); }
     var index = 0, busy = false, stopped = reducedMotion, rounds = 0, timer = 0, startedAt = 0, remaining = 0;
     var pauseReasons = {};
@@ -125,7 +125,7 @@
     function schedule() { clearTimeout(timer); timer = 0; if (!running()) return; startedAt = Date.now(); timer = setTimeout(advance, remaining); }
     function freeze() { if (timer) { clearTimeout(timer); timer = 0; remaining = Math.max(0, remaining - (Date.now() - startedAt)); } fill().style.animationPlayState = 'paused'; }
     function pause(reason) { if (pauseReasons[reason]) return; var was = running(); pauseReasons[reason] = true; if (was) freeze(); }
-    // Only lift a pause that is in place; restarting the countdown on a stray resume would stretch the dwell.
+    /* Only lift a pause that is in place; restarting the countdown on a stray resume would stretch the dwell. */
     function resume(reason) { if (!pauseReasons[reason]) return; pauseReasons[reason] = false; if (running()) { fill().style.animationPlayState = 'running'; schedule(); } }
 
     function next(ms) {
