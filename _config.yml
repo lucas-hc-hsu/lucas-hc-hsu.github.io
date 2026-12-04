@@ -42,7 +42,7 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 # keeps its older layout; see _sass/theme/README.md). Every theme stays in the repo,
 # so this is the only line to change. Jekyll does not reload _config.yml on its
 # own, so restart `jekyll serve` after changing it.
-seasonal_theme           : halloween
+seasonal_theme           : christmas
 
 # Default colour scheme
 # Which scheme a visitor gets before they touch the sun/moon toggle: dark | light.
