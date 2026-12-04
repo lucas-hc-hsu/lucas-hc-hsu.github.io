@@ -1,0 +1,247 @@
+<!-- Stacked-card carousel for Memorable Moments entries.
+     Markup: a .moment-stack element holding <figure class="moment-stack__card" data-caption="..."> cards.
+     Timing comes from data attributes on .moment-stack:
+       data-dwell-seconds-per-card            comma-separated, one value per card
+       data-autoplay-transition-milliseconds  card animation while autoplaying
+       data-manual-transition-milliseconds    card animation after a drag, arrow, dot or key
+       data-autoplay-rounds                   full rounds before stopping on the first card (0 = never stop)
+     Autoplay waits for the first image and for the carousel to be half on screen; it pauses on hover,
+     keyboard focus, a hidden tab, an off-screen carousel and the enlarged view, and stops for good once
+     the reader drags, clicks an arrow or a dot, or presses an arrow key. The play/pause button resumes it.
+     Readers who ask for reduced motion get no autoplay and no card animation.
+     Without JavaScript the cards stay stacked and the first one shows. -->
+<style>
+.moment-stack{position:relative;outline:none}
+.moment-stack__viewport{position:relative;touch-action:pan-y}
+.moment-stack__spacer{width:calc(100% - 26px);aspect-ratio:5/4}
+.moment-stack__card{position:absolute;top:0;left:0;width:calc(100% - 26px);aspect-ratio:5/4;margin:0;border-radius:6px;border:1px solid var(--image-border-color,transparent);overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.moment-stack__card img{width:100%;height:100%;max-width:none;object-fit:contain;display:block;margin:0;border:0;border-radius:0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.moment-stack__card:nth-of-type(1){z-index:3}
+.moment-stack__card:nth-of-type(2){z-index:2;transform-origin:100% 50%;transform:translateX(13px) scale(.94)}
+.moment-stack__card:nth-of-type(3){z-index:1;transform-origin:100% 50%;transform:translateX(26px) scale(.88)}
+.moment-stack.is-ready .moment-stack__card{cursor:zoom-in;will-change:transform}
+.moment-stack:focus-visible .moment-stack__card.is-top{box-shadow:0 0 0 3px var(--global-link-color,#1d4fd8),0 6px 18px rgba(0,0,0,.18)}
+.moment-stack__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:9;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(20,22,26,.55);color:#fff;font:20px/1 sans-serif;cursor:pointer;display:grid;place-items:center;-webkit-appearance:none;appearance:none}
+.moment-stack__nav:hover,.moment-stack__nav:focus-visible{background:rgba(20,22,26,.85);outline:none}
+.moment-stack__nav--previous{left:6px}
+.moment-stack__nav--next{right:-4px}
+.moment-stack__meta{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:28px}
+.moment-stack__dots{display:flex;gap:2px;flex:none}
+.moment-stack__dots button{width:24px;height:24px;margin:0;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;-webkit-appearance:none;appearance:none}
+.moment-stack__dots i{display:block;width:8px;height:8px;border-radius:4px;background:var(--global-border-color,#ccc);overflow:hidden;transition:width .25s}
+.moment-stack__dots button[aria-current=true] i{width:20px}
+.moment-stack__dots b{display:block;height:100%;width:0;background:var(--global-text-color,#222)}
+.moment-stack__dots button[aria-current=true].is-still b{width:100%}
+@keyframes moment-stack-fill{from{width:0}to{width:100%}}
+.moment-stack__toggle{flex:none;width:28px;height:28px;margin:0;padding:0;border-radius:50%;border:1px solid var(--global-border-color,#ccc);background:var(--global-bg-color,#fff);color:var(--global-text-color,#222);cursor:pointer;display:grid;place-items:center;-webkit-appearance:none;appearance:none}
+.moment-stack__toggle svg{width:12px;height:12px;fill:currentColor;pointer-events:none}
+.moment-stack__toggle[data-state=play] .moment-stack__icon-pause,.moment-stack__toggle[data-state=pause] .moment-stack__icon-play{display:none}
+.moment-stack__caption{flex:1;min-width:0;font-size:13px;line-height:1.35;color:var(--global-text-color,#222);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.moment-stack:not(.is-ready) .moment-stack__nav,.moment-stack:not(.is-ready) .moment-stack__dots,.moment-stack:not(.is-ready) .moment-stack__toggle{display:none}
+.moment-stack-lightbox{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;background:rgba(10,11,14,.88);cursor:zoom-out}
+.moment-stack-lightbox.is-open{display:flex}
+.moment-stack-lightbox img{max-width:min(96vw,1600px);max-height:84vh;object-fit:contain;background:#fff;border-radius:6px}
+.moment-stack-lightbox p{margin:0;color:#eee;font-size:14px;text-align:center}
+</style>
+<script>
+(function () {
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE_OUT = 'cubic-bezier(.2,.7,.2,1)', EASE_IN = 'cubic-bezier(.55,0,.85,.35)';
+  var ICONS = '<svg class="moment-stack__icon-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx=".6"/><rect x="7" y="1.5" width="3" height="9" rx=".6"/></svg>' +
+              '<svg class="moment-stack__icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>';
+
+  var lightbox = null;
+  function getLightbox() {
+    if (lightbox) return lightbox;
+    lightbox = document.createElement('div');
+    lightbox.className = 'moment-stack-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Enlarged image');
+    lightbox.innerHTML = '<img alt=""><p></p>';
+    document.body.appendChild(lightbox);
+    return lightbox;
+  }
+
+  function setUp(root) {
+    var viewport = root.querySelector('.moment-stack__viewport');
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.moment-stack__card'));
+    var dotsBox = root.querySelector('.moment-stack__dots');
+    var toggle = root.querySelector('.moment-stack__toggle');
+    var caption = root.querySelector('.moment-stack__caption');
+    var count = cards.length;
+    if (count < 2) return;
+
+    var dwellSeconds = (root.getAttribute('data-dwell-seconds-per-card') || '').split(',').map(Number);
+    var autoMs = Number(root.getAttribute('data-autoplay-transition-milliseconds')) || 700;
+    var manualMs = Number(root.getAttribute('data-manual-transition-milliseconds')) || 380;
+    var roundsLimit = Number(root.getAttribute('data-autoplay-rounds'));
+    if (isNaN(roundsLimit)) roundsLimit = 2;
+    function dwellMs(k) { var s = dwellSeconds[k]; return (s > 0 ? s : 6) * 1000; }
+    function motion(ms) { return reducedMotion ? 0 : ms; }
+
+    dotsBox.innerHTML = cards.map(function (_, k) { return '<button type="button" aria-label="Show item ' + (k + 1) + ' of ' + count + '"><i><b></b></i></button>'; }).join('');
+    var dots = Array.prototype.slice.call(dotsBox.querySelectorAll('button'));
+    toggle.innerHTML = ICONS;
+
+    var queuedStep = null;
+    // A step asked for during a card animation runs when that animation ends, instead of being dropped.
+    function whenIdle(step) { if (busy) queuedStep = step; else step(); }
+    var index = 0, busy = false, stopped = reducedMotion, rounds = 0, timer = 0, startedAt = 0, remaining = 0;
+    var pauseReasons = {};
+    function paused() { for (var k in pauseReasons) if (pauseReasons[k]) return true; return false; }
+    function running() { return !stopped && !paused(); }
+    function fill() { return dots[index].querySelector('b'); }
+
+    function pose(k, depth, ms, ease, dx) {
+      var s = cards[k];
+      s.style.transition = ms ? 'transform ' + ms + 'ms ' + ease + ',opacity ' + ms + 'ms ' + ease : 'none';
+      s.style.transformOrigin = depth === 0 ? '50% 60%' : '100% 50%';
+      s.style.transform = depth === 0 ? 'translateX(' + (dx || 0) + 'px) rotate(' + ((dx || 0) / 18) + 'deg)' : 'translateX(' + depth * 13 + 'px) scale(' + (1 - depth * 0.06) + ')';
+      s.style.zIndex = count - depth;
+      s.style.opacity = 1;
+      s.classList.toggle('is-top', depth === 0);
+      s.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+    }
+    function layout(ms) { cards.forEach(function (_, k) { pose(k, (k - index + count) % count, ms, EASE_OUT); }); }
+    function paint() {
+      dots.forEach(function (b, j) {
+        b.setAttribute('aria-current', j === index ? 'true' : 'false');
+        if (j !== index) { b.querySelector('b').style.animation = 'none'; b.classList.remove('is-still'); }
+      });
+      if (stopped) { fill().style.animation = 'none'; dots[index].classList.add('is-still'); }
+      caption.textContent = cards[index].getAttribute('data-caption') || '';
+      caption.setAttribute('aria-live', stopped ? 'polite' : 'off');
+      toggle.setAttribute('data-state', stopped ? 'play' : 'pause');
+      toggle.setAttribute('aria-label', stopped ? 'Start the slideshow' : 'Pause the slideshow');
+    }
+    function startFill(ms) {
+      var f = fill();
+      dots[index].classList.remove('is-still');
+      f.style.animation = 'none'; void f.offsetWidth;
+      f.style.animation = 'moment-stack-fill ' + ms + 'ms linear forwards';
+      f.style.animationPlayState = running() ? 'running' : 'paused';
+    }
+    function schedule() { clearTimeout(timer); timer = 0; if (!running()) return; startedAt = Date.now(); timer = setTimeout(advance, remaining); }
+    function freeze() { if (timer) { clearTimeout(timer); timer = 0; remaining = Math.max(0, remaining - (Date.now() - startedAt)); } fill().style.animationPlayState = 'paused'; }
+    function pause(reason) { if (pauseReasons[reason]) return; var was = running(); pauseReasons[reason] = true; if (was) freeze(); }
+    // Only lift a pause that is in place; restarting the countdown on a stray resume would stretch the dwell.
+    function resume(reason) { if (!pauseReasons[reason]) return; pauseReasons[reason] = false; if (running()) { fill().style.animationPlayState = 'running'; schedule(); } }
+
+    function next(ms) {
+      if (busy) return;
+      busy = true;
+      var top = index;
+      index = (index + 1) % count;
+      cards.forEach(function (_, k) { if (k !== top) pose(k, (k - index + count) % count, ms, EASE_OUT); });
+      var s = cards[top];
+      s.style.zIndex = count + 1;
+      s.style.transition = ms ? 'transform ' + ms + 'ms ' + EASE_IN + ',opacity ' + ms + 'ms ' + EASE_IN : 'none';
+      s.style.transformOrigin = '50% 60%';
+      s.style.transform = 'translateX(-125%) rotate(-14deg)';
+      s.style.opacity = 0;
+      setTimeout(function () {
+        pose(top, count - 1, 0);
+        s.style.opacity = 0; void s.offsetWidth;
+        s.style.transition = 'opacity ' + Math.round(ms * 0.6) + 'ms ease';
+        s.style.opacity = 1;
+        busy = false;
+        if (queuedStep) { var step = queuedStep; queuedStep = null; step(); }
+      }, ms);
+      paint();
+    }
+    function previous(ms) { if (busy) return; index = (index - 1 + count) % count; layout(ms); paint(); }
+    function advance() {
+      timer = 0;
+      next(motion(autoMs));
+      if (index === 0) {
+        rounds += 1;
+        if (roundsLimit > 0 && rounds >= roundsLimit) { stopped = true; paint(); return; }
+      }
+      remaining = dwellMs(index) + motion(autoMs);
+      startFill(remaining);
+      schedule();
+    }
+    function takeOver() { stopped = true; clearTimeout(timer); timer = 0; paint(); }
+
+    root.querySelector('.moment-stack__nav--next').addEventListener('click', function (e) { e.stopPropagation(); takeOver(); whenIdle(function () { next(motion(manualMs)); }); });
+    root.querySelector('.moment-stack__nav--previous').addEventListener('click', function (e) { e.stopPropagation(); takeOver(); whenIdle(function () { previous(motion(manualMs)); }); });
+    dots.forEach(function (b, j) { b.addEventListener('click', function () { takeOver(); whenIdle(function () { if (j !== index) { index = j; layout(motion(manualMs)); paint(); } }); }); });
+    toggle.addEventListener('click', function () {
+      if (!stopped) { takeOver(); return; }
+      stopped = false;
+      if (roundsLimit > 0 && rounds >= roundsLimit) rounds = 0;
+      pauseReasons.focus = false; pauseReasons.hover = false;
+      remaining = dwellMs(index);
+      paint(); startFill(remaining); schedule();
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); takeOver(); whenIdle(function () { next(motion(manualMs)); }); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); takeOver(); whenIdle(function () { previous(motion(manualMs)); }); }
+    });
+
+    var x0 = null, y0 = 0, dragging = false;
+    viewport.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button') || busy) { x0 = null; return; }
+      x0 = e.clientX; y0 = e.clientY; dragging = false;
+    });
+    viewport.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!dragging && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        dragging = true; takeOver();
+        try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (dragging) pose(index, 0, 0, EASE_OUT, dx);
+    });
+    function release(e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0, was = dragging;
+      x0 = null; dragging = false;
+      if (was) {
+        if (dx < -50) next(motion(manualMs));
+        else if (dx > 50) previous(motion(manualMs));
+        else layout(motion(manualMs));
+      } else if (e.type === 'pointerup' && Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+        openLightbox();
+      }
+    }
+    viewport.addEventListener('pointerup', release);
+    viewport.addEventListener('pointercancel', release);
+
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pause('hover'); });
+    root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') resume('hover'); });
+    root.addEventListener('focusin', function () { if (root.matches(':focus-visible') || root.querySelector(':focus-visible')) pause('focus'); });
+    root.addEventListener('focusout', function () { resume('focus'); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) pause('hidden'); else resume('hidden'); });
+    if ('IntersectionObserver' in window) {
+      var visibilityObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.intersectionRatio >= 0.5) resume('offscreen'); else pause('offscreen'); });
+      }, { threshold: [0, 0.5, 1] });
+      visibilityObserver.observe(root);
+    }
+
+    function openLightbox() {
+      var box = getLightbox(), img = cards[index].querySelector('img'), boxImg = box.querySelector('img');
+      boxImg.src = img.currentSrc || img.src; boxImg.alt = img.alt;
+      box.querySelector('p').textContent = cards[index].getAttribute('data-caption') || '';
+      box.classList.add('is-open');
+      box.onclick = closeLightbox;
+      pause('lightbox');
+    }
+    function closeLightbox() { var box = getLightbox(); if (!box.classList.contains('is-open')) return; box.classList.remove('is-open'); resume('lightbox'); }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+
+    root.classList.add('is-ready');
+    layout(0);
+    pauseReasons.loading = true;
+    paint();
+    var first = cards[0].querySelector('img');
+    function begin() { remaining = dwellMs(0); if (!stopped) startFill(remaining); resume('loading'); }
+    if (first.complete) begin(); else { first.addEventListener('load', begin, { once: true }); first.addEventListener('error', begin, { once: true }); }
+  }
+
+  function init() { Array.prototype.forEach.call(document.querySelectorAll('.moment-stack'), setUp); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
