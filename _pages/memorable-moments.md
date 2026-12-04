@@ -60,9 +60,9 @@ author_profile: true
     <img src="/images/moment-interns-2026.webp" width="800" height="631" decoding="async" alt="Presenting internship certificates with my three interns at Academia Sinica" style="width: 100%; height: auto; border-radius: 5px; border: 1px solid var(--image-border-color);">
   </div>
   <div style="flex: 1; min-width: 300px;">
-    <h3 style="margin-top: 0; color: var(--global-text-color);">Celebrating My Interns' Completion of Their Academia Sinica Internship</h3>
-    <p style="font-size: 0.8em;">They joined us from National Yang Ming Chiao Tung University (NYCU) and National Cheng Kung University (NCKU). All came in with excellent academic records, and they got up to speed on conversational search research remarkably quickly.</p>
-    <p style="font-size: 0.8em;">Together we developed a user simulator for the TREC 2026 User Simulation track. Guiding them from their first day to their completion certificates was one of the highlights of my year.</p>
+    <h3 style="margin-top: 0; color: var(--global-text-color);">Congratulations to My Academia Sinica Interns!</h3>
+    <p style="font-size: 0.8em;">My three interns came from National Yang Ming Chiao Tung University (NYCU) and National Cheng Kung University (NCKU). They all had excellent grades and picked up conversational search research quickly.</p>
+    <p style="font-size: 0.8em;">Together we built a user simulator for the TREC 2026 User Simulation Track, and I'm so proud of them!</p>
   </div>
 </div>
 
@@ -82,8 +82,8 @@ author_profile: true
   </div>
   <div style="flex: 1; min-width: 300px;">
     <h3 style="margin-top: 0; color: var(--global-text-color);">Top Rankings at TREC iKAT 2025 Competition</h3>
-    <p style="font-size: 0.8em;"><strong>Thrilled to share that our team achieved excellent results in the TREC iKAT 2025 competition!</strong> <a href="/files/final_report.pdf" class="btn btn--small btn--inverse" target="_blank"><i class="fas fa-external-link-alt"></i> Full Results</a> <a href="/files/trec-ikat25-overview.pdf" class="btn btn--small btn--inverse" target="_blank"><i class="fas fa-external-link-alt"></i> Official Overview</a></p>
-    <p style="font-size: 0.8em;">Together with my teammates Yuan-Ching Kuo, Tsung-En Yu, Yu-Cheng Chang, Guan-Wei Yeo, Quah Eugene, and Fan-Jie Shih from Dr. Chuan-Ju Wang's laboratory, we achieved strong results across multiple run-wise evaluations:</p>
+    <p style="font-size: 0.8em;"><strong>Our team won 1st place in one TREC iKAT 2025 evaluation and placed in the top five in two others!</strong> <a href="/files/final_report.pdf" class="btn btn--small btn--inverse" target="_blank"><i class="fas fa-external-link-alt"></i> Full Results</a> <a href="/files/trec-ikat25-overview.pdf" class="btn btn--small btn--inverse" target="_blank"><i class="fas fa-external-link-alt"></i> Official Overview</a></p>
+    <p style="font-size: 0.8em;">I competed with my teammates Yuan-Ching Kuo, Tsung-En Yu, Yu-Cheng Chang, Guan-Wei Yeo, Quah Eugene, and Fan-Jie Shih from Dr. Chuan-Ju Wang's lab. Our rankings:</p>
     <ul style="font-size: 0.8em;">
       <li>Offline Passage Ranking: 5th place</li>
       <li>Offline Generated Response 1 (RAG): 13th place</li>
@@ -109,9 +109,9 @@ author_profile: true
   </div>
   <div style="flex: 1; min-width: 300px;">
     <h3 style="margin-top: 0; color: var(--global-text-color);">Presenting our FincGAN paper at ICASSP 2024</h3>
-    <p style="font-size: 0.8em;">I was delighted to participate in ICASSP 2024. I met many exceptional researchers there, including experienced professors and enthusiastic PhD students, who provided valuable guidance and inspired new research ideas.</p>
+    <p style="font-size: 0.8em;">At ICASSP 2024, I presented our FincGAN paper. I met many professors and PhD students there, and talking with them gave me new research ideas.</p>
     
-    <p style="font-size: 0.8em;">During the week-long conference, I attended numerous lecture sessions. One session particularly stood out—after the presenter finished, no other participants asked questions or gave feedback. I ended up being the only one to ask a question, which meant I had to listen extremely carefully to avoid asking something stupid. Overall, it was a memorable experience and I learned a great deal from the conference.</p>
+    <p style="font-size: 0.8em;">I went to many talks during the week-long conference. After one of them, no one else had a question for the speaker, so I asked the only one. I had listened very hard to make sure it wasn't a silly question!</p>
   </div>
 </div>
 
@@ -130,12 +130,12 @@ author_profile: true
     <img src="/images/moment-graduation-2023.webp" width="800" height="800" loading="lazy" decoding="async" alt="Master's Graduation Ceremony" style="width: 100%; height: auto; border-radius: 5px;">
   </div>
   <div style="flex: 1; min-width: 300px;">
-    <h3 style="margin-top: 0; color: var(--global-text-color);">My Master's Graduation Ceremony – Top of the Class</h3>
-    <p style="font-size: 0.8em;">It is my great honor to be selected as the representative graduate student of the Data Science Program at National Taiwan University. I want to express my gratitude to my two thesis advisors, my family for their support, and my girlfriend for her companionship.</p>
+    <h3 style="margin-top: 0; color: var(--global-text-color);">My Master's Graduation Ceremony: Top of the Class</h3>
+    <p style="font-size: 0.8em;">I was chosen to represent the graduating class of the Data Science Program at National Taiwan University. Thank you to my two thesis advisors, to my family for their support, and to my girlfriend for always being there.</p>
     
-    <p style="font-size: 0.8em;">In my view, the future will be a world constructed by highly-intertwined information, and any organization or enterprise that can best utilize this information will seize the advantage in competition. Therefore, during my master's program, I have been highly involved in AI technologies, explicitly processing large social media data.</p>
+    <p style="font-size: 0.8em;">I think the organizations that make the best use of interconnected data will lead in the future, so I spent my master's program working on AI methods for large social media datasets.</p>
     
-    <p style="font-size: 0.8em;">Congratulations to all the graduating students! I wish you continuous growth, prosperity, and a bright and wonderful future.</p>
+    <p style="font-size: 0.8em;">Congratulations to everyone graduating with me, and best of luck with what comes next!</p>
   </div>
 </div>
 
@@ -183,10 +183,10 @@ author_profile: true
     <img src="/images/moment-competition-2022.webp" width="800" height="584" loading="lazy" decoding="async" alt="Data Competition" style="width: 100%; height: auto; border-radius: 5px;">
   </div>
   <div style="flex: 1; min-width: 300px;">
-    <h3 style="margin-top: 0; color: var(--global-text-color);">Carrefour Online Marketplace Next Purchase Prediction – 2nd Place</h3>
-    <p style="font-size: 0.8em;">I'm proud that our team achieved second place in the team competition at the 2022 Data Station - Carrefour Track, co-hosted by the Ministry of Digital Affairs, R.O.C. and the Institute for Information Industry (III).</p>
+    <h3 style="margin-top: 0; color: var(--global-text-color);">Carrefour Online Marketplace Next Purchase Prediction: 2nd Place</h3>
+    <p style="font-size: 0.8em;">Our team won 2nd place in the team competition of the 2022 Data Station Carrefour Track, co-hosted by the Ministry of Digital Affairs, R.O.C. and the Institute for Information Industry (III).</p>
     
-    <p style="font-size: 0.8em;">We developed a predictive model for Taiwan Carrefour's online marketplace to forecast customers' next purchases. Our team stood out among 100+ teams in the preliminary round and secured second place among 10 competitors in the finals. In the competition, we leveraged the GraphSAGE model to construct a user-item network and applied spatial-temporal techniques through edge classification to predict a consumer's potential product list for their next shopping session.</p>
+    <p style="font-size: 0.8em;">The task was to predict what customers of Taiwan Carrefour's online marketplace would buy next. More than 100 teams entered the preliminary round, and 10 made the finals. We modelled customers and products as a user-item graph, used GraphSAGE with spatial-temporal features, and predicted each customer's next shopping list through edge classification.</p>
   </div>
 </div>
 
