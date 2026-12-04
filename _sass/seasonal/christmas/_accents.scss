@@ -1,0 +1,94 @@
+/* December (Christmas) theme: Card, button and heading accents.
+   Picked from candidate 13 (Gold Line) of the December 2026 candidate
+   gallery, which is kept locally and not committed; the class prefix was
+   renamed from xmas13- on the way in. */
+
+/* Candidate 13, Gold Line: E10 card, button and heading accents.
+
+   Gold line as the only accent: colours, borders, shadows and underline
+   colour, never a size or a space.
+   - Section headings: the first 2.6em of the hairline is drawn in gold
+     (border-image, so the layout does not move).
+   - Research cards and publication figures get a gold hairline frame and a
+     soft shadow on hover; their title underlines are drawn in gold.
+   - News dates in antique bronze (6.1:1 in light, 10.3:1 in dark).
+   - Buttons: the inverse button fills bronze on hover (gold in dark), info
+     becomes a deep bronze, dark becomes a warm ink (labels 6.3:1 or more).
+   - Menu hover underline: gold.
+   Text recoloured here keeps 4.5:1 in both schemes. */
+
+:root {
+  --christmas-gold-line-acc-gold        : #9A7424;   /* decoration only: rules, frames */
+  --christmas-gold-line-acc-glow        : rgba(154, 116, 36, 0.22);
+  --christmas-gold-line-acc-date        : #7A5A1F;
+  --christmas-gold-line-acc-fill        : #77520F;
+  --christmas-gold-line-acc-fill-label  : #FFFFFF;
+  --christmas-gold-line-acc-info        : #6B4E12;
+  --christmas-gold-line-acc-info-hover  : #573F0E;
+  --christmas-gold-line-acc-dark        : #2A2823;
+  --christmas-gold-line-acc-dark-hover  : #3A3730;
+}
+html[data-theme="dark"] {
+  --christmas-gold-line-acc-gold        : #D9BA72;
+  --christmas-gold-line-acc-glow        : rgba(224, 194, 122, 0.2);
+  --christmas-gold-line-acc-date        : #D6BF8C;
+  --christmas-gold-line-acc-fill        : #E0C27A;
+  --christmas-gold-line-acc-fill-label  : #131418;
+  --christmas-gold-line-acc-info        : #6B4E12;
+  --christmas-gold-line-acc-info-hover  : #7A5A16;
+  --christmas-gold-line-acc-dark        : #2A2823;
+  --christmas-gold-line-acc-dark-hover  : #3A3730;
+}
+
+.page__content h2 {
+  border-image: linear-gradient(to right,
+      var(--christmas-gold-line-acc-gold) 0, var(--christmas-gold-line-acc-gold) 2.6em,
+      var(--global-border-color) 2.6em) 1;
+}
+
+.research-card > div:first-child,
+.publication-item .publication-image img,
+.publication-item .publication-image video {
+  transition: box-shadow 0.25s ease;
+}
+.research-card:hover > div:first-child,
+.publication-item:hover .publication-image img,
+.publication-item:hover .publication-image video {
+  box-shadow: 0 0 0 1px var(--christmas-gold-line-acc-gold), 0 10px 24px -12px var(--christmas-gold-line-acc-glow);
+}
+.research-card a,
+.publication-item .publication-content h3 a {
+  text-decoration-color: var(--christmas-gold-line-acc-gold);
+}
+
+html .news-section .news-date,
+html body .news-date {
+  color: var(--christmas-gold-line-acc-date);
+}
+
+.btn--inverse:hover {
+  color: var(--christmas-gold-line-acc-fill-label) !important;
+  background-color: var(--christmas-gold-line-acc-fill);
+  border-color: var(--christmas-gold-line-acc-fill) !important;
+}
+.btn--info { background-color: var(--christmas-gold-line-acc-info); }
+.btn--info:hover { background-color: var(--christmas-gold-line-acc-info-hover); }
+.btn--dark { background-color: var(--christmas-gold-line-acc-dark); }
+.btn--dark:hover { background-color: var(--christmas-gold-line-acc-dark-hover); }
+
+.author__urls a:hover {
+  color: var(--global-link-color);
+  text-decoration-color: var(--christmas-gold-line-acc-gold);
+}
+.page__content a:hover {
+  text-decoration-color: var(--christmas-gold-line-acc-gold);
+}
+
+.greedy-nav .visible-links a:before {
+  background: var(--christmas-gold-line-acc-gold);
+}
+
+::-moz-selection { color: #fff; background: #77520F; }
+::selection      { color: #fff; background: #77520F; }
+html[data-theme="dark"] ::-moz-selection { color: #fff; background: #8A6A22; }
+html[data-theme="dark"] ::selection      { color: #fff; background: #8A6A22; }

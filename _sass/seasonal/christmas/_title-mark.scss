@@ -1,0 +1,67 @@
+/* December (Christmas) theme: Title mark beside the site name, below $doodle-band-min-width.
+   Picked from candidate 12 (Watercolour Winter) of the December 2026 candidate
+   gallery, which is kept locally and not committed; the class prefix was
+   renamed from xmas12- on the way in. */
+
+/* Candidate 12, Watercolour Winter: E02 title mark (below 1375px).
+
+   A small painted fir: three drooping tiers laid down as separate transparent
+   washes (pine at the bottom, sea-glass teal, sage on top), so where a tier
+   overlaps the one below it the colour deepens like a glaze. The watercolour
+   filter wobbles every edge, adds paper grain and a darker pooled rim, so the
+   silhouette stays crisp enough for 36 to 40px without a ruled line anywhere.
+   A five-point star in ochre sits on a soft warm bloom at the top.
+
+   Both schemes: deep washes on the white paper; lighter washes on the slate,
+   where the darker rim still outlines each tier.
+
+   Motion: only the warm bloom behind the star breathes, over 6 s.
+   Reduced motion: still. */
+
+.christmas-watercolour-winter-mark {
+  --christmas-watercolour-winter-mark-t1    : #74A88E;
+  --christmas-watercolour-winter-mark-t2    : #3E8577;
+  --christmas-watercolour-winter-mark-t3    : #2C6558;
+  --christmas-watercolour-winter-mark-trunk : #8A6A4E;
+  --christmas-watercolour-winter-mark-star  : #CF912F;
+  --christmas-watercolour-winter-mark-glow  : #F2C879;
+
+  width: 2.22em;
+  height: 2.22em;
+  margin-left: 0.4em;
+  vertical-align: -0.68em;
+  flex: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+html[data-theme="dark"] .christmas-watercolour-winter-mark {
+  --christmas-watercolour-winter-mark-t1    : #AEDAC4;
+  --christmas-watercolour-winter-mark-t2    : #75BBA9;
+  --christmas-watercolour-winter-mark-t3    : #4F9A88;
+  --christmas-watercolour-winter-mark-trunk : #C2A285;
+  --christmas-watercolour-winter-mark-star  : #F4C978;
+  --christmas-watercolour-winter-mark-glow  : #F2C879;
+}
+
+.christmas-watercolour-winter-mark * { pointer-events: none; }
+
+.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-t1    { fill: var(--christmas-watercolour-winter-mark-t1); }
+.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-t2    { fill: var(--christmas-watercolour-winter-mark-t2); }
+.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-t3    { fill: var(--christmas-watercolour-winter-mark-t3); }
+.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-trunk { fill: var(--christmas-watercolour-winter-mark-trunk); }
+.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-star  { fill: var(--christmas-watercolour-winter-mark-star); }
+.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-glow  {
+  fill: var(--christmas-watercolour-winter-mark-glow);
+  opacity: 0.55;
+  animation: christmas-watercolour-winter-mark-breathe 6s ease-in-out infinite alternate;
+}
+html[data-theme="dark"] .christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-glow { opacity: 0.4; }
+
+@keyframes christmas-watercolour-winter-mark-breathe {
+  from { opacity: 0.25; }
+  to   { opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-watercolour-winter-mark, .christmas-watercolour-winter-mark * { animation: none !important; }
+}

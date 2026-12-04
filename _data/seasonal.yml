@@ -40,6 +40,20 @@ mid-autumn:
   title_mark: true
   doodle_band: true
 
+christmas:
+  greeting: "Wishing you a warm and merry Christmas"
+  palette: true
+  decorations: true
+  title_mark: true
+  doodle_band: true
+  ambient: true
+  profile_photo_frame: true
+  toggle_icon: true
+  backdrop: true
+  theme_color:
+    light: "#F1F4F8"
+    dark: "#151C28"
+
 christmas-2024:
   theme_color:
     light: "#FDF8F5"

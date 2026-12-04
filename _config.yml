@@ -25,6 +25,14 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 #                  a haunted-window toggle icon.
 #   mid-autumn  -> September: the moon rabbit beside the name and the moonlit
 #                  strip before the menu, on the default palette.
+#   christmas   -> December: a night-blue palette (snow-white in light), a
+#                  watercolour fir beside the name, a knitted reindeer in the
+#                  strip before the menu, evergreen borders hung with fairy
+#                  lights, a starlit background, snowflakes falling in the side
+#                  margins, a snowy fir wreath around the profile photo, a
+#                  gold-line toggle icon and accents, and Santa's gold-line
+#                  sleigh flying across the page background now and then; dark
+#                  as the default scheme if default_theme is blank.
 #   christmas-2024 -> the 2024 Christmas look: Christmas palette, candy-cane
 #                  borders, snowfall, Santa sleighs and the wreath, kept for
 #                  reference in its older layout.
@@ -40,7 +48,7 @@ seasonal_theme           : halloween
 # Which scheme a visitor gets before they touch the sun/moon toggle: dark | light.
 # Anyone who has used the toggle keeps their own choice, which is remembered in
 # the browser, so this only decides the first visit. Leave it blank to fall back
-# to the seasonal behaviour (christmas-2024 dark, otherwise light).
+# to the seasonal behaviour (christmas and christmas-2024 dark, otherwise light).
 # Restart `jekyll serve` after changing it.
 default_theme            : dark
 
@@ -49,7 +57,8 @@ default_theme            : dark
 # Set it to one of the alternates in _sass/theme/light-candidates/ to swap:
 #   flexoki | vitesse | radix-sand | rose-pine-dawn | warm-cream
 # Only affects the light theme; the dark theme is unchanged either way. Ignored
-# while the seasonal theme brings its own palette (halloween, christmas-2024).
+# while the seasonal theme brings its own palette (halloween, christmas,
+# christmas-2024).
 # Restart `jekyll serve` after changing it.
 light_palette            : 
 
