@@ -11,7 +11,13 @@
    - the compact mark beside the site name below that width
      (title-mark.html, carrying .seasonal-mark);
    - a drawn colour-scheme toggle icon (toggle-icon.html), which replaces the
-     Font Awesome sun and moon.
+     Font Awesome sun and moon;
+   - a backdrop behind the content, right after <body> (backdrop.html, in
+     .seasonal-backdrop): fixed to the window at z-index -1, so it is painted
+     over the page background and under the text, the cards and the masthead.
+     It works because <html> has no background of its own, which lets the body's
+     background go to the canvas beneath it; a theme that gives <html> a
+     background would hide it.
 
    The band geometry was first written for the Mid-Autumn theme and moved here
    unchanged when the October theme needed the same strip. */
@@ -87,7 +93,7 @@
 
 /* Data saver (html.save-data, set in _includes/head.html when the browser
    reports Save-Data or a 2G connection): the decorations stop where they are and
-   the full-page ambient layer is not drawn. They cost no bandwidth, being inline
+   the full-page ambient layer and the backdrop are not drawn. They cost no bandwidth, being inline
    SVG and CSS, but a visitor who asked to save data is usually on a device that
    is saving battery too. */
 html.save-data .doodle-band *,
@@ -97,7 +103,8 @@ html.save-data .author__avatar * {
   animation-play-state: paused !important;
 }
 
-html.save-data .seasonal-ambient {
+html.save-data .seasonal-ambient,
+html.save-data .seasonal-backdrop {
   display: none !important;
 }
 
