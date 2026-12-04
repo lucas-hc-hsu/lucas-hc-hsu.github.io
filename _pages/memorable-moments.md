@@ -10,6 +10,42 @@ author_profile: true
 <!-- Welcome to Memorial Moments - a collection of meaningful memories and reflections. -->
 
 <!-- Date Separator -->
+<div id="trec-usersim-2026" style="display: flex; align-items: center; margin: 30px 0 20px 0; scroll-margin-top: 100px;">
+  <div style="flex: 1; height: 1px; background-color: var(--global-border-color);"></div>
+  <div style="padding: 0 20px; font-weight: bold; color: var(--global-text-color); font-size: 14px; background-color: var(--global-bg-color);">
+    November 18, 2026
+  </div>
+  <div style="flex: 1; height: 1px; background-color: var(--global-border-color);"></div>
+</div>
+
+<!-- Event Content -->
+<div style="display: flex; align-items: flex-start; gap: 20px; margin: 20px 0; flex-wrap: wrap;">
+  <div style="flex: 0 0 300px; min-width: 250px;">
+    <div class="moment-stack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photo and figures from TREC 2026" data-dwell-seconds-per-card="2,3,3" data-autoplay-transition-milliseconds="500" data-manual-transition-milliseconds="300" data-autoplay-rounds="2">
+      <div class="moment-stack__viewport">
+        <div class="moment-stack__spacer"></div>
+        <figure class="moment-stack__card" data-caption="With the track organizers"><img src="/images/moment-trec-2026-with-track-organizers.webp" width="800" height="640" decoding="async" alt="Me with Nolwenn Bernard and Marcel Gohsen, two of the TREC 2026 User Simulation Track organizers, in front of the flags at NIST"></figure>
+        <figure class="moment-stack__card" data-caption="How our simulator works"><img src="/images/moment-trec-2026-user-simulator-architecture.webp" width="1600" height="1064" loading="lazy" decoding="async" alt="Diagram of our user simulator: a planner reads the persona, goal and dialogue history and writes a plan; an utterance generator writes K candidate utterances from the plan; a selector picks the next user utterance, which goes to a fixed assistant, and both turns are added to the dialogue history"></figure>
+        <figure class="moment-stack__card" data-caption="Official human-like scores"><img src="/images/moment-trec-2026-human-likeness-scores-vs-real-users.webp" width="1200" height="960" loading="lazy" decoding="async" alt="Bar chart of human-like scores from 0 to 4, with arrows marking our best runs. Whole conversations (Task 2): real users 2.85, our MindSim run 2.83, our other runs 2.67, 2.17 and 2.12. Next user turn (Task 1): real users 2.75, our CheckSim run 2.69, our other runs 2.62, 2.62 and 2.50."></figure>
+        <button type="button" class="moment-stack__nav moment-stack__nav--previous" aria-label="Previous item">‹</button>
+        <button type="button" class="moment-stack__nav moment-stack__nav--next" aria-label="Next item">›</button>
+      </div>
+      <div class="moment-stack__meta">
+        <span class="moment-stack__dots"></span>
+        <button type="button" class="moment-stack__toggle" aria-label="Pause the slideshow"></button>
+        <span class="moment-stack__caption" aria-live="off">With the track organizers</span>
+      </div>
+    </div>
+  </div>
+  <div style="flex: 1; min-width: 300px;">
+    <h3 style="margin-top: 0; color: var(--global-text-color);">Presenting Our User Simulators at TREC 2026</h3>
+    <p style="font-size: 0.8em;">I presented the work of cfdalab, the four-member team I started and led, at the TREC 2026 User Simulation Track session at NIST in Gaithersburg. I was so glad to meet two of the track organizers, Nolwenn Bernard and Marcel Gohsen!</p>
+    <p style="font-size: 0.8em;">In the organizers' human evaluation (0 to 4, higher is more human-like), our best run scored 2.83 against 2.85 for real users when simulating whole conversations, and our four runs scored 2.50 to 2.69 against 2.75 when predicting the next user turn.</p>
+    <p style="font-size: 0.8em;">Check out our technical report here! <a href="https://trec.nist.gov/pubs.html" class="btn btn--small btn--inverse" target="_blank"><i class="fas fa-external-link-alt"></i> TREC Proceedings</a></p>
+  </div>
+</div>
+
+<!-- Date Separator -->
 <div style="display: flex; align-items: center; margin: 30px 0 20px 0;">
   <div style="flex: 1; height: 1px; background-color: var(--global-border-color);"></div>
   <div style="padding: 0 20px; font-weight: bold; color: var(--global-text-color); font-size: 14px; background-color: var(--global-bg-color);">
@@ -153,3 +189,5 @@ author_profile: true
     <p style="font-size: 0.8em;">We developed a predictive model for Taiwan Carrefour's online marketplace to forecast customers' next purchases. Our team stood out among 100+ teams in the preliminary round and secured second place among 10 competitors in the finals. In the competition, we leveraged the GraphSAGE model to construct a user-item network and applied spatial-temporal techniques through edge classification to predict a consumer's potential product list for their next shopping session.</p>
   </div>
 </div>
+
+{% include moment-stack-carousel.html %}
