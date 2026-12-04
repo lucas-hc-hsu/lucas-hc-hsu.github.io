@@ -1,0 +1,78 @@
+/* December (Christmas) theme: Colour palette, both schemes.
+   Picked from candidate 1 (Silent Night) of the December 2026 candidate
+   gallery, which is kept locally and not committed. */
+
+/* Candidate 1, Silent Night: palette, both schemes.
+
+   Dark (the site default) is a deep midnight blue-grey, a clear night over
+   snow; text is snow white and links an icy pale blue. Light is a soft snow
+   white with a cool blue-grey cast, deep winter-blue links. No red, no green:
+   the one warm colour of the theme is the candle-window amber, and it lives in
+   the drawings (band window, star), never in the text.
+
+   Contrast against the ground: dark text 14.6, link 9.1 (8.1 on cards),
+   secondary text 8.8; light text 13.5, link 6.4 (6.8 on cards), secondary
+   text 5.4. The menu button (navicon on --pagination-bg-active) is light ink
+   on winter blue in both schemes, 5.2 to 5.6. */
+
+:root {
+    color-scheme: light;
+
+    --global-base-color                : #56657A;
+    --global-bg-color                  : #F1F4F8;
+    --global-footer-bg-color           : #E7EDF3;
+    --global-border-color              : #D3DCE6;
+    --global-dark-border-color         : #B7C5D4;
+    --global-code-background-color     : #E5EBF2;
+    --global-code-text-color           : #1E2835;
+    --global-fig-caption-color         : #56657A;
+    --global-link-color                : #2A5B8F;
+    --global-link-color-hover          : #1C426C;
+    --global-link-color-visited        : #4A5478;
+    --global-masthead-link-color       : #1E2835;
+    --global-masthead-link-color-hover : #2A5B8F;
+    --global-text-color                : #1E2835;
+    --global-text-color-light          : #98A5B6;
+    --global-text-color-medium         : #56657A;
+    --global-thead-color               : #E5EBF2;
+    --card-bg-color                    : #F9FBFD;
+    --selection-bg-color               : #2A5B8F;
+    --selection-text-color             : #fff;
+    --notice-bg-color                  : #E5EBF2;
+    --navicon-color                    : #F4F7FA;
+    --pagination-text-color            : #1E2835;
+    --pagination-bg-active             : #4A6585;
+    --image-border-color               : #98A5B6;
+    --button-border-color              : #B7C5D4;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --global-base-color                 : #151C28;
+    --global-bg-color                   : #151C28;
+    --global-footer-bg-color            : #111721;
+    --global-border-color               : #4E5D73;
+    --global-dark-border-color          : #C5D1DE;
+    --global-code-background-color      : #0F141D;
+    --global-code-text-color            : #E2E9F1;
+    --global-fig-caption-color          : #A9B7C8;
+    --global-link-color                 : #93C2E8;
+    --global-link-color-hover           : #BFDBF2;
+    --global-link-color-visited         : #B6C4E4;
+    --global-masthead-link-color        : #E8EEF5;
+    --global-masthead-link-color-hover  : #C2E0F6;
+    --global-text-color                 : #E8EEF5;
+    --global-text-color-light           : #C9D3DF;
+    --global-text-color-medium          : #AEBBCB;
+    --global-thead-color                : #243042;
+    --card-bg-color                     : #1D2635;
+    --selection-bg-color                : #93C2E8;
+    --selection-text-color              : #0F1620;
+    --notice-bg-color                   : #212B3B;
+    --navicon-color                     : #F4F7FA;
+    --pagination-text-color             : #E8EEF5;
+    --pagination-bg-active              : #3F6B93;
+    --image-border-color                : transparent;
+    --button-border-color               : #6A7B92;
+}

@@ -1,0 +1,44 @@
+/* December (Christmas) theme: Page background.
+   Picked from candidate 1 (Silent Night) of the December 2026 candidate
+   gallery, which is kept locally and not committed. */
+
+/* Candidate 1, Silent Night: page background.
+
+   Dark: a barely-there starfield over the midnight ground. Thirteen pinpoint
+   stars (0.5 to 0.8px, white at 18 to 38% opacity) repeat on three tiles of
+   prime-ish sizes (431 x 367, 523 x 449, 619 x 541), so the pattern never reads
+   as a grid; at 1440 x 900 that is about fifty stars on the whole screen. A
+   faint moonlit haze (10%) settles from the top edge and a fainter one in the
+   lower right. Light: no stars, only a cool blue-grey haze in the top-left and
+   bottom-right corners, within about 3% of the ground's lightness. Everything is
+   on body (never on html) and fixed, so it does not scroll with the text. */
+
+body {
+  background-color: var(--global-bg-color);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 0% 0%, rgba(165, 192, 222, 0.20), rgba(165, 192, 222, 0) 70%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, rgba(165, 192, 222, 0.16), rgba(165, 192, 222, 0) 70%);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+html[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(96, 128, 172, 0.10), rgba(96, 128, 172, 0) 72%),
+    radial-gradient(ellipse 55% 40% at 100% 100%, rgba(80, 110, 150, 0.07), rgba(80, 110, 150, 0) 70%),
+    radial-gradient(circle at 53px 71px, rgba(222, 234, 248, 0.34) 0, rgba(222, 234, 248, 0.34) 0.6px, rgba(222, 234, 248, 0) 1.4px),
+    radial-gradient(circle at 287px 198px, rgba(222, 234, 248, 0.26) 0, rgba(222, 234, 248, 0.26) 0.55px, rgba(222, 234, 248, 0) 1.4px),
+    radial-gradient(circle at 174px 322px, rgba(222, 234, 248, 0.22) 0, rgba(222, 234, 248, 0.22) 0.5px, rgba(222, 234, 248, 0) 1.3px),
+    radial-gradient(circle at 121px 39px, rgba(222, 234, 248, 0.3) 0, rgba(222, 234, 248, 0.3) 0.6px, rgba(222, 234, 248, 0) 1.4px),
+    radial-gradient(circle at 402px 287px, rgba(222, 234, 248, 0.24) 0, rgba(222, 234, 248, 0.24) 0.55px, rgba(222, 234, 248, 0) 1.4px),
+    radial-gradient(circle at 260px 410px, rgba(222, 234, 248, 0.2) 0, rgba(222, 234, 248, 0.2) 0.5px, rgba(222, 234, 248, 0) 1.3px),
+    radial-gradient(circle at 19px 245px, rgba(222, 234, 248, 0.18) 0, rgba(222, 234, 248, 0.18) 0.5px, rgba(222, 234, 248, 0) 1.3px),
+    radial-gradient(circle at 338px 112px, rgba(222, 234, 248, 0.38) 0, rgba(222, 234, 248, 0.38) 0.8px, rgba(222, 234, 248, 0) 1.6px),
+    radial-gradient(circle at 77px 463px, rgba(222, 234, 248, 0.26) 0, rgba(222, 234, 248, 0.26) 0.6px, rgba(222, 234, 248, 0) 1.4px),
+    radial-gradient(circle at 540px 380px, rgba(222, 234, 248, 0.22) 0, rgba(222, 234, 248, 0.22) 0.55px, rgba(222, 234, 248, 0) 1.4px);
+  background-size:
+    100% 100%, 100% 100%, 431px 367px, 431px 367px, 431px 367px, 523px 449px, 523px 449px, 523px 449px, 523px 449px, 619px 541px, 619px 541px, 619px 541px;
+  background-repeat:
+    no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat;
+}

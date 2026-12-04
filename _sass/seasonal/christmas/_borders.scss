@@ -1,0 +1,57 @@
+/* December (Christmas) theme: Masthead and footer borders.
+   Picked from candidate 2 (Evergreen and Fairy Lights) of the December 2026 candidate
+   gallery, which is kept locally and not committed; the class prefix was
+   renamed from xmas2- on the way in. */
+
+/* Candidate 2, Evergreen and Fairy Lights: E04 masthead and footer border.
+
+   The 1px border becomes a fine wire of fairy lights: a thin green wire that
+   dips a little between tiny bulbs hung every 72px (gold, warm white, amber,
+   rose in turn). It is a repeating 288 x 10 SVG tile drawn by a pseudo-element
+   inside the bar's own bottom padding, so the border keeps its 1px width (only
+   its colour goes transparent) and the masthead keeps its height. The wire runs
+   6px above the bar's lower edge and the bulbs hang down to it.
+
+   Static, on purpose: the band above already breathes, and a whole row of
+   bulbs fading at the top of every page would pull the eye from the reading
+   column. In the dark scheme each bulb carries a soft painted glow; in the
+   light scheme the bulbs are deeper and outlined, with no glow, so they read on
+   the cream. The pseudo-element sits at z-index -1 inside the masthead's
+   stacking context, under the menu, the band and the overflow dropdown. The
+   footer's top border is the same wire, hanging into the footer. */
+
+.masthead {
+  border-bottom-color: transparent;
+}
+.masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='10' viewBox='0 0 288 10'%3E%3Cpath d='M0,3.4 Q18,3.4 36,2.4 Q72,4.4 108,2.4 Q144,4.4 180,2.4 Q216,4.4 252,2.4 Q270,3.4 288,3.4' fill='none' stroke='%235C7766' stroke-opacity='0.9' stroke-width='0.9'/%3E%3Cellipse cx='36' cy='5.6' rx='1.35' ry='1.85' fill='%23E8A92E' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='35.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3Cellipse cx='108' cy='5.6' rx='1.35' ry='1.85' fill='%23F3CF6E' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='107.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3Cellipse cx='180' cy='5.6' rx='1.35' ry='1.85' fill='%23E58A2E' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='179.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3Cellipse cx='252' cy='5.6' rx='1.35' ry='1.85' fill='%23DE6A55' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='251.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3C/svg%3E") repeat-x 0 0 / 288px 10px;
+  pointer-events: none;
+  z-index: -1;
+}
+html[data-theme="dark"] .masthead::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='10' viewBox='0 0 288 10'%3E%3Cdefs%3E%3CradialGradient id='christmas-evergreen-lights-bd-h'%3E%3Cstop offset='0' stop-color='%23FFD27A' stop-opacity='0.55'/%3E%3Cstop offset='0.5' stop-color='%23FFC060' stop-opacity='0.18'/%3E%3Cstop offset='1' stop-color='%23FFB050' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0,3.4 Q18,3.4 36,2.4 Q72,4.4 108,2.4 Q144,4.4 180,2.4 Q216,4.4 252,2.4 Q270,3.4 288,3.4' fill='none' stroke='%238AA394' stroke-opacity='0.75' stroke-width='0.9'/%3E%3Ccircle cx='36' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='36' cy='5.6' rx='1.35' ry='1.85' fill='%23FFD36B' /%3E%3Crect x='35.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3Ccircle cx='108' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='108' cy='5.6' rx='1.35' ry='1.85' fill='%23FFF1CC' /%3E%3Crect x='107.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3Ccircle cx='180' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='180' cy='5.6' rx='1.35' ry='1.85' fill='%23FFB362' /%3E%3Crect x='179.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3Ccircle cx='252' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='252' cy='5.6' rx='1.35' ry='1.85' fill='%23FF957F' /%3E%3Crect x='251.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3C/svg%3E");
+}
+
+.page__footer {
+  border-top-color: transparent;
+}
+.page__footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='10' viewBox='0 0 288 10'%3E%3Cpath d='M0,3.4 Q18,3.4 36,2.4 Q72,4.4 108,2.4 Q144,4.4 180,2.4 Q216,4.4 252,2.4 Q270,3.4 288,3.4' fill='none' stroke='%235C7766' stroke-opacity='0.9' stroke-width='0.9'/%3E%3Cellipse cx='36' cy='5.6' rx='1.35' ry='1.85' fill='%23E8A92E' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='35.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3Cellipse cx='108' cy='5.6' rx='1.35' ry='1.85' fill='%23F3CF6E' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='107.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3Cellipse cx='180' cy='5.6' rx='1.35' ry='1.85' fill='%23E58A2E' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='179.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3Cellipse cx='252' cy='5.6' rx='1.35' ry='1.85' fill='%23DE6A55' stroke='%238A5A1E' stroke-width='0.45'/%3E%3Crect x='251.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%233B5646'/%3E%3C/svg%3E") repeat-x 36px 0 / 288px 10px;
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="dark"] .page__footer::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='288' height='10' viewBox='0 0 288 10'%3E%3Cdefs%3E%3CradialGradient id='christmas-evergreen-lights-bd-h'%3E%3Cstop offset='0' stop-color='%23FFD27A' stop-opacity='0.55'/%3E%3Cstop offset='0.5' stop-color='%23FFC060' stop-opacity='0.18'/%3E%3Cstop offset='1' stop-color='%23FFB050' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0,3.4 Q18,3.4 36,2.4 Q72,4.4 108,2.4 Q144,4.4 180,2.4 Q216,4.4 252,2.4 Q270,3.4 288,3.4' fill='none' stroke='%238AA394' stroke-opacity='0.75' stroke-width='0.9'/%3E%3Ccircle cx='36' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='36' cy='5.6' rx='1.35' ry='1.85' fill='%23FFD36B' /%3E%3Crect x='35.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3Ccircle cx='108' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='108' cy='5.6' rx='1.35' ry='1.85' fill='%23FFF1CC' /%3E%3Crect x='107.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3Ccircle cx='180' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='180' cy='5.6' rx='1.35' ry='1.85' fill='%23FFB362' /%3E%3Crect x='179.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3Ccircle cx='252' cy='5.6' r='4.6' fill='url(%23christmas-evergreen-lights-bd-h)'/%3E%3Cellipse cx='252' cy='5.6' rx='1.35' ry='1.85' fill='%23FF957F' /%3E%3Crect x='251.2' y='2.1' width='1.6' height='1.7' rx='0.35' fill='%236E8878'/%3E%3C/svg%3E");
+}

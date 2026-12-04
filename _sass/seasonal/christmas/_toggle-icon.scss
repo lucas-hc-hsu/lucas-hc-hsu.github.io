@@ -1,0 +1,59 @@
+/* December (Christmas) theme: Colour-scheme toggle icon.
+   Picked from candidate 13 (Gold Line) of the December 2026 candidate
+   gallery, which is kept locally and not committed; the class prefix was
+   renamed from xmas13- on the way in. */
+
+/* Candidate 13, Gold Line: E09 colour-scheme toggle icon.
+
+   The icon still names the current scheme, engraved in gold line.
+   Light scheme: a sun, a ring with a faint gold tint, a finer inner ring and
+   twelve hairline rays (every third one longer), antique gold #87661F on the
+   white masthead (5.1:1).
+   Dark scheme: a crescent moon in outline with a faint tint and a small
+   four-point star beside it, pale gold #E0C27A on the ink (10.7:1).
+
+   Hover: the icon turns 15 degrees. Reduced motion: no turn. */
+
+.christmas-gold-line-toggle {
+  --christmas-gold-line-toggle-gold : #87661F;
+
+  width: 1.3em;
+  height: 1.3em;
+  vertical-align: -0.27em;
+  overflow: visible;
+  pointer-events: none;
+  transition: transform .35s ease;
+}
+html[data-theme="dark"] .christmas-gold-line-toggle {
+  --christmas-gold-line-toggle-gold : #E0C27A;
+}
+
+.christmas-gold-line-toggle-light { opacity: 1; transition: opacity .35s ease; }
+.christmas-gold-line-toggle-dark  { opacity: 0; transition: opacity .5s ease; }
+html[data-theme="dark"] .christmas-gold-line-toggle-light { opacity: 0; transition: opacity .35s ease .3s; }
+html[data-theme="dark"] .christmas-gold-line-toggle-dark  { opacity: 1; }
+
+.christmas-gold-line-toggle .christmas-gold-line-toggle-fill { fill: var(--christmas-gold-line-toggle-gold); fill-opacity: 0.2; }
+.christmas-gold-line-toggle .christmas-gold-line-toggle-line {
+  fill: none;
+  stroke: var(--christmas-gold-line-toggle-gold);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.christmas-gold-line-toggle .christmas-gold-line-toggle-rays { stroke-width: 1.25; }
+.christmas-gold-line-toggle .christmas-gold-line-toggle-fine {
+  fill: none;
+  stroke: var(--christmas-gold-line-toggle-gold);
+  stroke-width: 0.6;
+  opacity: 0.8;
+}
+.christmas-gold-line-toggle .christmas-gold-line-toggle-twinkle { stroke-width: 1; fill: var(--christmas-gold-line-toggle-gold); fill-opacity: 0.35; }
+
+#theme-toggle a:hover .christmas-gold-line-toggle { transform: rotate(15deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-gold-line-toggle, .christmas-gold-line-toggle * { animation: none !important; }
+  .christmas-gold-line-toggle { transition: none; }
+  #theme-toggle a:hover .christmas-gold-line-toggle { transform: none; }
+}

@@ -7,7 +7,7 @@ masthead switches between them without a reload.
 
 | Files | Used when |
 |---|---|
-| `_default_light.scss`, `_default_dark.scss` | every `seasonal_theme` except `christmas-2024`. The light half is Limestone + Clay. A seasonal theme with its own palette (`halloween`) compiles `_sass/seasonal/<name>/_palette.scss` on top of these. |
+| `_default_light.scss`, `_default_dark.scss` | every `seasonal_theme` except `christmas-2024`. The light half is Limestone + Clay. A seasonal theme with its own palette (`halloween`, `christmas`) compiles `_sass/seasonal/<name>/_palette.scss` on top of these. |
 | `_christmas_light.scss`, `_christmas_dark.scss` | `seasonal_theme: christmas-2024` (the 2024 Christmas look) |
 | `light-candidates/*.scss` | picked by `light_palette:`. Alternate light grounds only, ignored while a seasonal theme is on. See [light-candidates/README.md](light-candidates/README.md). |
 
@@ -54,7 +54,7 @@ fits the whole month even in a year when Qixi itself falls late.
 ## Switching themes
 
 `seasonal_theme` in [`_config.yml`](../../_config.yml) names the theme:
-`halloween`, `mid-autumn`, `christmas-2024`, or blank for none.
+`halloween`, `mid-autumn`, `christmas`, `christmas-2024`, or blank for none.
 Only one is on at a time, and nothing switches by date: changing the look is
 that one line, plus a `jekyll serve` restart locally, because Jekyll does not
 reload `_config.yml` on its own.
@@ -65,8 +65,8 @@ the name is interpolated straight into the import paths, the way
 [`_data/seasonal.yml`](../../_data/seasonal.yml), which lists the slots it fills
 (see `_includes/seasonal_theme`). The 2024 Christmas theme still has its own
 `{% if site.seasonal_theme == 'christmas-2024' %}` gates, because its files
-predate the slots. It was called `christmas` until December 2026, which frees
-the name for a new Christmas theme in the slot layout.
+predate the slots. It was called `christmas` until December 2026, when this
+year's Christmas theme was built in the slot layout and took the name.
 
 ## Adding a month
 
@@ -81,7 +81,7 @@ A theme is a folder pair and an entry in `_data/seasonal.yml`:
 | `ambient` | `_includes/seasonal/<name>/ambient.html` | right after `<body>` |
 | `profile_photo_frame` | `_includes/seasonal/<name>/profile-photo-frame.html` | inside `.author__avatar`, after the photo |
 | `toggle_icon` | `_includes/seasonal/<name>/toggle-icon.html` | inside `#theme-icon`, replacing the sun and moon |
-| `backdrop` | `_includes/seasonal/<name>/backdrop.html` | right after `<body>`, in `.seasonal-backdrop`; fixed at `z-index: -1`, so it shows over the page background and under all the content |
+| `backdrop` | `_includes/seasonal/<name>/backdrop.html` | right after `<body>`, in `.seasonal-backdrop`; fixed at `z-index: -1`, so it shows over the page background and under all the content (the `christmas` sleigh) |
 | `greeting` | | tooltip on the site name |
 | `theme_color` | | the mobile browser bar on first paint; keep it equal to the palette's `--global-bg-color` |
 

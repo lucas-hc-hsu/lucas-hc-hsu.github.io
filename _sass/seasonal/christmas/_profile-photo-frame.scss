@@ -1,0 +1,170 @@
+/* December (Christmas) theme: Wreath around the profile photo.
+   Picked from candidate 1 (Silent Night) of the December 2026 candidate
+   gallery, which is kept locally and not committed; the class prefix was
+   renamed from xmas1- on the way in. */
+
+/* Candidate 1, Silent Night: profile photo frame, a frosted fir wreath.
+
+   A complete ring of fir sprigs around the photo, all running clockwise:
+   three layers of drawn needles in muted blue-greens (a deep back layer, a mid
+   layer and a short frosted front layer) over a soft dark body ring. Snow
+   lies where it would settle, on the outer edge along the top and on the inner
+   edge along the bottom: white-dusted needle tips and small soft clumps. Five
+   clusters of white snowberries, two tiny pine cones with snowy caps on the
+   sides and one small silver star at the bottom are the only ornaments. No
+   red, no ribbon.
+
+   Geometry: the overlay is the <img> box itself (97% of the column, at most
+   194px; the photo sits at the avatar's top left), and the art is drawn in a
+   0 to 100 square over it. The needles run from 0.89 to 1.12 of the photo's
+   radius, the star and the snow reach 1.14, so the wreath reaches at most 7%
+   of the diameter beyond the photo's edge (13px at 1440) and its inner edge
+   stays at 0.89 of the radius, far outside the face. The needle layers are
+   one 60 degree sector each, repeated six times with <use>, which keeps the
+   markup near 13 KB.
+
+   Both schemes: the greens are mid-dark with lighter frosted tips, so the ring
+   reads against the snow-white page and the night page alike; snow and
+   berries are near white with a faint blue-grey edge in light. Motion: one
+   glint on the star fades up and down over 6 s. At the 72px phone size a
+   simplified wreath of 28 larger sprig silhouettes, six snow dabs and one
+   berry cluster is drawn instead, within 5px of the photo. */
+
+.author__avatar {
+  position: relative;
+}
+
+.christmas-silent-night-frame {
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+
+  --christmas-silent-night-wreath-body   : #33504F;
+  --christmas-silent-night-wreath-back   : #3A5A58;
+  --christmas-silent-night-wreath-mid    : #557C78;
+  --christmas-silent-night-wreath-front  : #8DB0AB;
+  --christmas-silent-night-wreath-snow   : #FFFFFF;
+  --christmas-silent-night-wreath-snow-edge: rgba(120, 145, 172, 0.55);
+  --christmas-silent-night-wreath-berry  : #FBFCFE;
+  --christmas-silent-night-wreath-berry-edge: #8FA2B6;
+  --christmas-silent-night-wreath-cone   : #7A6555;
+  --christmas-silent-night-wreath-cone-scale: #4F4037;
+  --christmas-silent-night-wreath-star   : #D7DFE8;
+  --christmas-silent-night-wreath-star-edge: #7D8EA2;
+}
+html[data-theme="dark"] .christmas-silent-night-frame {
+  --christmas-silent-night-wreath-body   : #2C4645;
+  --christmas-silent-night-wreath-back   : #3B5C5A;
+  --christmas-silent-night-wreath-mid    : #5A847F;
+  --christmas-silent-night-wreath-front  : #96B8B3;
+  --christmas-silent-night-wreath-snow   : #E8F0F8;
+  --christmas-silent-night-wreath-snow-edge: transparent;
+  --christmas-silent-night-wreath-berry  : #F3F7FB;
+  --christmas-silent-night-wreath-berry-edge: transparent;
+  --christmas-silent-night-wreath-cone   : #8A7362;
+  --christmas-silent-night-wreath-cone-scale: #5A493E;
+  --christmas-silent-night-wreath-star   : #E6ECF3;
+  --christmas-silent-night-wreath-star-edge: #9FB2C7;
+}
+
+@media (min-width: 57.8125em) {
+  .christmas-silent-night-frame {
+    width: 97%;
+    max-width: 194px;
+  }
+}
+
+.christmas-silent-night-frame-art {
+  position: absolute;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 120%;
+  overflow: visible;
+}
+
+.christmas-silent-night-wreath-body {
+  fill: none;
+  stroke: var(--christmas-silent-night-wreath-body);
+  stroke-width: 6.4;
+}
+.christmas-silent-night-wreath-back,
+.christmas-silent-night-wreath-mid,
+.christmas-silent-night-wreath-front {
+  fill: none;
+  stroke-width: 0.62;
+  stroke-linecap: round;
+}
+.christmas-silent-night-wreath-back  { stroke: var(--christmas-silent-night-wreath-back); }
+.christmas-silent-night-wreath-mid   { stroke: var(--christmas-silent-night-wreath-mid); }
+.christmas-silent-night-wreath-front { stroke: var(--christmas-silent-night-wreath-front); stroke-width: 0.55; }
+
+.christmas-silent-night-wreath-frost {
+  fill: none;
+  stroke: var(--christmas-silent-night-wreath-snow);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+.christmas-silent-night-wreath-snow {
+  fill: var(--christmas-silent-night-wreath-snow);
+  stroke: var(--christmas-silent-night-wreath-snow-edge);
+  stroke-width: 0.25;
+}
+.christmas-silent-night-wreath-berry {
+  fill: var(--christmas-silent-night-wreath-berry);
+  stroke: var(--christmas-silent-night-wreath-berry-edge);
+  stroke-width: 0.3;
+}
+.christmas-silent-night-wreath-cone-body   { fill: var(--christmas-silent-night-wreath-cone); }
+.christmas-silent-night-wreath-cone-scales {
+  fill: none;
+  stroke: var(--christmas-silent-night-wreath-cone-scale);
+  stroke-width: 0.4;
+  stroke-linecap: round;
+}
+.christmas-silent-night-wreath-star {
+  fill: var(--christmas-silent-night-wreath-star);
+  stroke: var(--christmas-silent-night-wreath-star-edge);
+  stroke-width: 0.4;
+  stroke-linejoin: round;
+}
+.christmas-silent-night-wreath-glint {
+  fill: #FFFFFF;
+  opacity: 0.9;
+  animation: christmas-silent-night-wreath-glint 6s ease-in-out infinite alternate;
+}
+@keyframes christmas-silent-night-wreath-glint {
+  from { opacity: 0.15; }
+  to   { opacity: 0.95; }
+}
+
+/* phone version */
+.christmas-silent-night-wreath-simple { display: none; }
+.christmas-silent-night-wreath-leaf { fill: var(--christmas-silent-night-wreath-back); }
+.christmas-silent-night-wreath-leaf--light { fill: var(--christmas-silent-night-wreath-mid); }
+.christmas-silent-night-wreath-simple .christmas-silent-night-wreath-body { stroke-width: 5.6; }
+
+@media (max-width: 57.81em) {
+  .christmas-silent-night-wreath-full { display: none; }
+  .christmas-silent-night-wreath-simple { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-silent-night-frame * { animation: none !important; }
+}
+
+/* Below 925px .author__avatar is a table cell taller than the 72px photo (82px at
+   320 and 600) with the photo centred in it, so an overlay at top: 0 sat 5px above
+   the photo. Centre it on the cell instead; margin-top: -50% is half the cell's
+   width, which is the photo's height. */
+@media not all and (min-width: 57.8125em) {
+  .christmas-silent-night-frame {
+    top: 50%;
+    margin-top: -50%;
+  }
+}
