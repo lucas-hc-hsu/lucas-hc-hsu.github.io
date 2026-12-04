@@ -14,6 +14,7 @@ layout: compress
   </head>
 
   <body>
+    {% if seasonal.backdrop %}<div class="seasonal-backdrop" aria-hidden="true">{% include {{ seasonal_dir }}/backdrop.html %}</div>{% endif %}
     {% if seasonal.ambient %}<div class="seasonal-ambient">{% include {{ seasonal_dir }}/ambient.html %}</div>{% endif %}
     {% if site.seasonal_theme == 'christmas-2024' %}{% include christmas-snow.html %}{% endif %}
     {% include browser-upgrade.html %}

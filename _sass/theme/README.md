@@ -49,6 +49,7 @@ A theme is a folder pair and an entry in `_data/seasonal.yml`:
 | `ambient` | `_includes/seasonal/<name>/ambient.html` | right after `<body>` |
 | `profile_photo_frame` | `_includes/seasonal/<name>/profile-photo-frame.html` | inside `.author__avatar`, after the photo |
 | `toggle_icon` | `_includes/seasonal/<name>/toggle-icon.html` | inside `#theme-icon`, replacing the sun and moon |
+| `backdrop` | `_includes/seasonal/<name>/backdrop.html` | right after `<body>`, in `.seasonal-backdrop`; fixed at `z-index: -1`, so it shows over the page background and under all the content |
 | `greeting` | | tooltip on the site name |
 | `theme_color` | | the mobile browser bar on first paint; keep it equal to the palette's `--global-bg-color` |
 
