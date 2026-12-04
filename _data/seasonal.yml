@@ -15,9 +15,10 @@
 # browser paints its own bar with on the first paint; keep it equal to the
 # palette's --global-bg-color for each scheme.
 #
-# Christmas predates this file: its pieces still live in _sass/_christmas.scss,
-# _sass/theme/_christmas_*.scss and christmas-snow.html, and are switched on by
-# `seasonal_theme: christmas` directly in the templates.
+# The 2024 Christmas theme (christmas-2024) predates this file: its pieces still
+# live in _sass/_christmas.scss, _sass/theme/_christmas_*.scss and
+# christmas-snow.html, and are switched on by `seasonal_theme: christmas-2024`
+# directly in the templates. Its entry below only carries the theme colour.
 
 halloween:
   greeting: "Wishing you a warm and happy Halloween"
@@ -38,7 +39,7 @@ mid-autumn:
   title_mark: true
   doodle_band: true
 
-christmas:
+christmas-2024:
   theme_color:
     light: "#FDF8F5"
     dark: "#1A1A1A"
