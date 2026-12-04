@@ -7,16 +7,16 @@ masthead switches between them without a reload.
 
 | Files | Used when |
 |---|---|
-| `_default_light.scss`, `_default_dark.scss` | every `seasonal_theme` except `christmas`. The light half is Limestone + Clay. A seasonal theme with its own palette (`halloween`) compiles `_sass/seasonal/<name>/_palette.scss` on top of these. |
-| `_christmas_light.scss`, `_christmas_dark.scss` | `seasonal_theme: christmas` |
+| `_default_light.scss`, `_default_dark.scss` | every `seasonal_theme` except `christmas-2024`. The light half is Limestone + Clay. A seasonal theme with its own palette (`halloween`) compiles `_sass/seasonal/<name>/_palette.scss` on top of these. |
+| `_christmas_light.scss`, `_christmas_dark.scss` | `seasonal_theme: christmas-2024` (the 2024 Christmas look) |
 | `light-candidates/*.scss` | picked by `light_palette:`. Alternate light grounds only, ignored while a seasonal theme is on. See [light-candidates/README.md](light-candidates/README.md). |
 
 Palettes are only half of a seasonal theme. The decorations live outside this
 folder. The newer themes keep theirs under `_sass/seasonal/<name>/` and
-`_includes/seasonal/<name>/` (see "Adding a month" below). Christmas predates
-that layout: `_sass/_christmas.scss` holds the candy-cane borders, snowfall,
-sleighs and wreath, with their images in `images/christmas/`, and what it covers
-is documented in
+`_includes/seasonal/<name>/` (see "Adding a month" below). The 2024 Christmas
+theme, now `christmas-2024`, predates that layout: `_sass/_christmas.scss` holds
+the candy-cane borders, snowfall, sleighs and wreath, with their images in
+`images/christmas/`, and what it covers is documented in
 [`_christmas_theme_backup/CHRISTMAS_THEME_GUIDE.md`](../../_christmas_theme_backup/CHRISTMAS_THEME_GUIDE.md).
 
 ## The seasonal plan
@@ -54,18 +54,19 @@ fits the whole month even in a year when Qixi itself falls late.
 ## Switching themes
 
 `seasonal_theme` in [`_config.yml`](../../_config.yml) names the theme:
-`halloween`, `mid-autumn`, `christmas`, or blank for none. Only one is on at a
-time, and nothing switches by date: changing the look is that one line, plus a
-`jekyll serve` restart locally, because Jekyll does not reload `_config.yml` on
-its own.
+`halloween`, `mid-autumn`, `christmas-2024`, or blank for none.
+Only one is on at a time, and nothing switches by date: changing the look is
+that one line, plus a `jekyll serve` restart locally, because Jekyll does not
+reload `_config.yml` on its own.
 
 `assets/css/main.scss` carries YAML front matter, so Liquid runs before Sass and
 the name is interpolated straight into the import paths, the way
 `light_palette` already was. The templates read the theme's entry in
 [`_data/seasonal.yml`](../../_data/seasonal.yml), which lists the slots it fills
-(see `_includes/seasonal_theme`). Christmas still has its own `{% if
-site.seasonal_theme == 'christmas' %}` gates, because its files predate the
-slots.
+(see `_includes/seasonal_theme`). The 2024 Christmas theme still has its own
+`{% if site.seasonal_theme == 'christmas-2024' %}` gates, because its files
+predate the slots. It was called `christmas` until December 2026, which frees
+the name for a new Christmas theme in the slot layout.
 
 ## Adding a month
 

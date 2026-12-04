@@ -14,9 +14,9 @@
 {% assign seasonal = site.data.seasonal[site.seasonal_theme] %}
 @import "vendor/breakpoint/breakpoint"; // media query mixins
 @import "variables";
-{% if site.seasonal_theme == 'christmas' %}
-@import "theme/christmas_light";  // Christmas Light Theme
-@import "theme/christmas_dark";   // Christmas Dark Theme
+{% if site.seasonal_theme == 'christmas-2024' %}
+@import "theme/christmas_light";  // 2024 Christmas light theme
+@import "theme/christmas_dark";   // 2024 Christmas dark theme
 {% else %}
 @import "theme/default_light";    // Default Light Theme (Limestone + Clay)
 @import "theme/default_dark";     // Default Dark Theme
@@ -34,7 +34,7 @@
 
 @import "utilities";
 @import "animations";
-{% if site.seasonal_theme == 'christmas' %}@import "christmas";{% endif %}  // Christmas decorations (borders, snowflakes)
+{% if site.seasonal_theme == 'christmas-2024' %}@import "christmas";{% endif %}  // 2024 Christmas decorations (borders, snowflakes)
 @import "tables";
 @import "buttons";
 @import "notices";
