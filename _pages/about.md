@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <div class="news-section" markdown="1">
 
-- <span class="news-date">Nov 2026</span><span>Our user simulators did well in the TREC 2026 User Simulation Track: our best whole-conversation run was rated 2.83 in human-likeness against 2.85 for real users, the closest of all 20 submitted runs, and we placed 3rd of 8 teams in matching real users' dialogue acts. [See the results](/memorable-moments/#trec-usersim-2026)</span>
+- <span class="news-date">Nov 2026</span><span>In the TREC 2026 User Simulation Track, our user simulators came 1st of 8 teams in matching the human-likeness of real users. Our best run scored 2.83 out of 4, nearly identical to the 2.85 of real users. We also placed 3rd of 8 teams in matching the dialogue acts of real users. [See the results](/memorable-moments/#trec-usersim-2026)</span>
 - <span class="news-date">May 2026</span><span>I presented [VLM: From Late Fusion to Early Fusion](/talks/) at the CFDA, CLIP &amp; LKT Labs Joint Laboratory Seminar.</span>
 - <span class="news-date">Apr 2026</span><span>I presented [Dive into Qwen3.5 Key Techniques](/talks/) across three sessions of the CFDA, CLIP &amp; LKT Labs Joint Laboratory Seminar.</span>
 - <span class="news-date">Dec 2025</span><span>Our team achieved strong results in TREC iKAT 2025: 1st in Offline Generated Response (generation-only), 4th in Online Interactive Response Generation, and 5th in Offline Passage Ranking! [See the rankings](/memorable-moments/#trec-ikat-2025)</span>
