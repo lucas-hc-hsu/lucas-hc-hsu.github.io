@@ -10,9 +10,18 @@ redirect_from:
   - /about.html
 ---
 
-Hi, I'm Hung-Chun. My research focuses on conversational language models, information retrieval, and multimodal language models. <span style="font-weight: 600;">I am interested in language models that hold a conversation, ground their answers in retrieved information, and work across text and images.</span>
+Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica.<br>
+🚀 <span style="color: #990000; font-weight: bold;">Actively seeking Ph.D. opportunities in the United States!</span> <a href="/files/Lucas_Hsu_Resume.pdf" style="font-size: 0.6em; padding: 2px 6px; margin-left: 10px; background-color: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--button-border-color); border-radius: 3px; text-decoration: none; display: inline-block;" target="_blank"><i class="fas fa-external-link-alt"></i> my resume</a>
 
-🚀 <span style="color: #990000; font-weight: bold;">I am actively seeking Ph.D. opportunities in the United States!</span> <a href="/files/Lucas_Hsu_Resume.pdf" style="font-size: 0.6em; padding: 2px 6px; margin-left: 10px; background-color: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--button-border-color); border-radius: 3px; text-decoration: none; display: inline-block;" target="_blank"><i class="fas fa-external-link-alt"></i> my resume</a>
+<div class="research-focus" markdown="0">
+<div class="research-focus__title">Research focus</div>
+<div class="research-focus__animations">
+{% include paper-figure.html image="research-focus-conversation-poster.webp" video="research-focus-conversation.mp4" width="1080" height="804" alt="Conversational AI: conversations across humans, between humans and LLMs, and across LLMs" %}
+{% include paper-figure.html image="research-focus-retrieval-poster.webp" video="research-focus-retrieval.mp4" width="1080" height="804" alt="Information retrieval: a retriever finds the top-k passages in a corpus, and the LLM answers with citations" %}
+{% include paper-figure.html image="research-focus-text-and-images-poster.webp" video="research-focus-text-and-images.mp4" width="1080" height="804" alt="Multimodal LLMs: image patches and words in one token sequence, answered with text and an image" %}
+</div>
+<p>I build language models that hold a conversation, answer from retrieved evidence, and understand text and images together.</p>
+</div>
 
 ## Recent Research
 
