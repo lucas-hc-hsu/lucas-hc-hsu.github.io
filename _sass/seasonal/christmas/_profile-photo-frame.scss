@@ -19,9 +19,12 @@
    with top: 50% / translateY(-50%). The SVG is 120% of that box; in its units the photo's
    radius is 100. Static: nothing moves, so reduced motion needs nothing.
 
-   Below 830px: no wreath, only the plain photo (the owner's choice of 2026-12-05, first
-   below 600px, then below 830px). From 830px to 924px the 72px photo keeps the small
-   wreath; from 925px up the full wreath. */
+   Below 925px: no wreath, only the plain photo (the owner's choice of 2026-12-05, first
+   below 600px, then below 830px, then below 925px, where the photo shrinks to 72px; at a
+   browser zoom of 90% an 820px-wide window is about 911 CSS px). The query is the exact
+   complement of the full wreath's min-width, so no fractional width falls between them.
+   The small drawing for the 72px photo stays in the markup but no longer shows; from
+   925px up the full wreath. */
 
 .author__avatar {
   position: relative;
@@ -79,8 +82,8 @@ html[data-theme="dark"] .christmas-pine-reindeer-bands-wreath {
   .christmas-pine-reindeer-bands-fine { display: inline; }
 }
 
-/* below 830px: no wreath, only the plain photo */
-@media (max-width: 51.865em) {
+/* below 925px, where the photo is 72px: no wreath, only the plain photo */
+@media not all and (min-width: 57.8125em) {
   .christmas-pine-reindeer-bands-wreath { display: none; }
 }
 
