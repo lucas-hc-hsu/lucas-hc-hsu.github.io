@@ -1,59 +1,82 @@
 /* December (Christmas) theme: Colour-scheme toggle icon.
-   Picked from candidate 13 (Gold Line) of the December 2026 candidate
+   Picked from candidate 34 (Brick Hearth) of the December 2026 candidate
    gallery, which is kept locally and not committed; the class prefix was
-   renamed from xmas13- on the way in. */
+   renamed from xmas34- on the way in. */
 
-/* Candidate 13, Gold Line: E09 colour-scheme toggle icon.
+/* Candidate 34, Brick Hearth: E09 colour-scheme toggle icon.
 
-   The icon still names the current scheme, engraved in gold line.
-   Light scheme: a sun, a ring with a faint gold tint, a finer inner ring and
-   twelve hairline rays (every third one longer), antique gold #87661F on the
-   white masthead (5.1:1).
-   Dark scheme: a crescent moon in outline with a faint tint and a small
-   four-point star beside it, pale gold #E0C27A on the ink (10.7:1).
+   Candidate 34 is a filled brick fireplace: greyed terracotta bricks with fine
+   mortar joints, a wooden mantel (dark wood on the light masthead, cream wood on
+   the dark one), a grey stone hearth and a dark firebox. Dark (night): the
+   firebox is lit gold by a tall orange and yellow flame over crossed logs. Light
+   (day): the glow turns red and sinks to the bottom, the logs show glowing cracks
+   and only a small flame is left.
 
-   Hover: the icon turns 15 degrees. Reduced motion: no turn. */
+   The icon still names the current scheme. Light (day): the fire is banked low over
+   glowing embers. Dark (night): it burns high and bright, and the night shows.
+   Hover: the flame grows a little. Reduced motion: no animation, no hover movement. */
 
-.christmas-gold-line-toggle {
-  --christmas-gold-line-toggle-gold : #87661F;
+.christmas-brick-hearth-toggle {
+  --christmas-brick-hearth-brick     : #A0675A;
+  --christmas-brick-hearth-mortar    : #E7D6CE;
+  --christmas-brick-hearth-mantel    : #6E5845;
+  --christmas-brick-hearth-hearth    : #7D889A;
+  --christmas-brick-hearth-box       : #2B2530;
+  --christmas-brick-hearth-log       : #5A4232;
+  --christmas-brick-hearth-flame-out : #E39A3B;
+  --christmas-brick-hearth-flame-in  : #F6D37C;
+  --christmas-brick-hearth-ember-out : #D9743F;
+  --christmas-brick-hearth-glow      : #E8823F;
+  --christmas-brick-hearth-crack     : #F09A58;
 
   width: 1.3em;
   height: 1.3em;
   vertical-align: -0.27em;
   overflow: visible;
   pointer-events: none;
+}
+html[data-theme="dark"] .christmas-brick-hearth-toggle {
+  --christmas-brick-hearth-brick     : #B98476;
+  --christmas-brick-hearth-mortar    : #7C5A50;
+  --christmas-brick-hearth-mantel    : #D9C7AE;
+  --christmas-brick-hearth-hearth    : #8A95A8;
+  --christmas-brick-hearth-box       : #0B0F16;
+  --christmas-brick-hearth-log       : #3A2C22;
+  --christmas-brick-hearth-flame-out : #F2A64A;
+  --christmas-brick-hearth-flame-in  : #FBE3A0;
+  --christmas-brick-hearth-ember-out : #E8774A;
+  --christmas-brick-hearth-glow      : #F4B04E;
+  --christmas-brick-hearth-crack     : #F2925A;
+}
+
+.christmas-brick-hearth-toggle-light { opacity: 1; transition: opacity .35s ease; }
+.christmas-brick-hearth-toggle-dark  { opacity: 0; transition: opacity .5s ease; }
+html[data-theme="dark"] .christmas-brick-hearth-toggle-light { opacity: 0; transition: opacity .35s ease .3s; }
+html[data-theme="dark"] .christmas-brick-hearth-toggle-dark  { opacity: 1; }
+
+.christmas-brick-hearth-toggle .christmas-brick-hearth-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
   transition: transform .35s ease;
 }
-html[data-theme="dark"] .christmas-gold-line-toggle {
-  --christmas-gold-line-toggle-gold : #E0C27A;
-}
+#theme-toggle a:hover .christmas-brick-hearth-toggle .christmas-brick-hearth-flame { transform: scale(1.14); }
 
-.christmas-gold-line-toggle-light { opacity: 1; transition: opacity .35s ease; }
-.christmas-gold-line-toggle-dark  { opacity: 0; transition: opacity .5s ease; }
-html[data-theme="dark"] .christmas-gold-line-toggle-light { opacity: 0; transition: opacity .35s ease .3s; }
-html[data-theme="dark"] .christmas-gold-line-toggle-dark  { opacity: 1; }
-
-.christmas-gold-line-toggle .christmas-gold-line-toggle-fill { fill: var(--christmas-gold-line-toggle-gold); fill-opacity: 0.2; }
-.christmas-gold-line-toggle .christmas-gold-line-toggle-line {
-  fill: none;
-  stroke: var(--christmas-gold-line-toggle-gold);
-  stroke-width: 1.45;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.christmas-gold-line-toggle .christmas-gold-line-toggle-rays { stroke-width: 1.25; }
-.christmas-gold-line-toggle .christmas-gold-line-toggle-fine {
-  fill: none;
-  stroke: var(--christmas-gold-line-toggle-gold);
-  stroke-width: 0.6;
-  opacity: 0.8;
-}
-.christmas-gold-line-toggle .christmas-gold-line-toggle-twinkle { stroke-width: 1; fill: var(--christmas-gold-line-toggle-gold); fill-opacity: 0.35; }
-
-#theme-toggle a:hover .christmas-gold-line-toggle { transform: rotate(15deg); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-brick { fill: var(--christmas-brick-hearth-brick); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-mantel { fill: var(--christmas-brick-hearth-mantel); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-hearth { fill: var(--christmas-brick-hearth-hearth); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-box { fill: var(--christmas-brick-hearth-box); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-flame-out { fill: var(--christmas-brick-hearth-flame-out); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-flame-in { fill: var(--christmas-brick-hearth-flame-in); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-ember-out { fill: var(--christmas-brick-hearth-ember-out); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-mortar { fill: none; stroke: var(--christmas-brick-hearth-mortar); stroke-width: 0.45; }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-log { fill: none; stroke: var(--christmas-brick-hearth-log); stroke-width: 1.25; stroke-linecap: round; }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-crack { fill: none; stroke: var(--christmas-brick-hearth-crack); stroke-width: 0.45; stroke-linecap: round; }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-stop-glow { stop-color: var(--christmas-brick-hearth-glow); }
+.christmas-brick-hearth-toggle .christmas-brick-hearth-glowbox { opacity: 0.9; }
 
 @media (prefers-reduced-motion: reduce) {
-  .christmas-gold-line-toggle, .christmas-gold-line-toggle * { animation: none !important; }
-  .christmas-gold-line-toggle { transition: none; }
-  #theme-toggle a:hover .christmas-gold-line-toggle { transform: none; }
+  .christmas-brick-hearth-toggle, .christmas-brick-hearth-toggle * { animation: none !important; }
+  .christmas-brick-hearth-toggle .christmas-brick-hearth-flame, .christmas-brick-hearth-toggle .christmas-brick-hearth-swing { transition: none; }
+  #theme-toggle a:hover .christmas-brick-hearth-toggle .christmas-brick-hearth-flame,
+  #theme-toggle a:hover .christmas-brick-hearth-toggle .christmas-brick-hearth-swing { transform: none; }
 }
