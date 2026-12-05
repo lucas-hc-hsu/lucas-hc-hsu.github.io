@@ -22,8 +22,6 @@
 @import "theme/default_dark";     // Default Dark Theme
 {% if seasonal.palette %}
 @import "seasonal/{{ site.seasonal_theme }}/palette";  // seasonal palette, both schemes
-{% elsif site.light_palette %}
-@import "theme/light-candidates/{{ site.light_palette }}";  // alternate light palette
 {% endif %}
 {% endif %}
 @import "mixins";

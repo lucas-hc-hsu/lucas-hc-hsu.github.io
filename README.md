@@ -27,7 +27,6 @@ sidebar behaviour and the seasonal artwork are all local.
   `christmas`, `christmas-2024` (the 2024 look), or blank for none. Every
   theme stays in the repo, so this is the only line to change;
   `_data/seasonal.yml` lists what each one switches on.
-- `light_palette` — swaps in one of the alternates in `_sass/theme/light-candidates/`.
 
 `_sass/theme/README.md` has the twelve-month seasonal plan.
 

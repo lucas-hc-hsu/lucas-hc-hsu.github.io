@@ -42,7 +42,7 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 #   christmas-2024 -> the 2024 Christmas look: Christmas palette, candy-cane
 #                  borders, snowfall, Santa sleighs and the wreath, kept for
 #                  reference in its older layout.
-#   (blank)     -> the default palette (see light_palette below), no decorations.
+#   (blank)     -> the default palette (Limestone + Clay), no decorations.
 # What each name switches on is listed in _data/seasonal.yml, and the files are
 # under _sass/seasonal/<name>/ and _includes/seasonal/<name>/ (christmas-2024
 # keeps its older layout; see _sass/theme/README.md). Every theme stays in the repo,
@@ -57,16 +57,6 @@ seasonal_theme           : christmas
 # to the seasonal behaviour (christmas and christmas-2024 dark, otherwise light).
 # Restart `jekyll serve` after changing it.
 default_theme            : dark
-
-# Light palette
-# Blank uses the default, Limestone + Clay (_sass/theme/_default_light.scss).
-# Set it to one of the alternates in _sass/theme/light-candidates/ to swap:
-#   flexoki | vitesse | radix-sand | rose-pine-dawn | warm-cream
-# Only affects the light theme; the dark theme is unchanged either way. Ignored
-# while the seasonal theme brings its own palette (halloween, christmas,
-# christmas-2024).
-# Restart `jekyll serve` after changing it.
-light_palette            : 
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
