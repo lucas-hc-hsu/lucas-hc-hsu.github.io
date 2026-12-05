@@ -9,7 +9,6 @@ masthead switches between them without a reload.
 |---|---|
 | `_default_light.scss`, `_default_dark.scss` | every `seasonal_theme` except `christmas-2024`. The light half is Limestone + Clay. A seasonal theme with its own palette (`halloween`, `christmas`) compiles `_sass/seasonal/<name>/_palette.scss` on top of these. |
 | `_christmas_light.scss`, `_christmas_dark.scss` | `seasonal_theme: christmas-2024` (the 2024 Christmas look) |
-| `light-candidates/*.scss` | picked by `light_palette:`. Alternate light grounds only, ignored while a seasonal theme is on. See [light-candidates/README.md](light-candidates/README.md). |
 
 Palettes are only half of a seasonal theme. The decorations live outside this
 folder. The newer themes keep theirs under `_sass/seasonal/<name>/` and
@@ -28,8 +27,8 @@ that one line, plus a `jekyll serve` restart locally, because Jekyll does not
 reload `_config.yml` on its own.
 
 `assets/css/main.scss` carries YAML front matter, so Liquid runs before Sass and
-the name is interpolated straight into the import paths, the way
-`light_palette` already was. The templates read the theme's entry in
+the name is interpolated straight into the import paths. The templates read
+the theme's entry in
 [`_data/seasonal.yml`](../../_data/seasonal.yml), which lists the slots it fills
 (see `_includes/seasonal_theme`). The 2024 Christmas theme still has its own
 `{% if site.seasonal_theme == 'christmas-2024' %}` gates, because its files
