@@ -1,0 +1,13 @@
+/* ==========================================================================
+   DARK-MODE FIGURES
+   ========================================================================== */
+
+/* The paper figures in the homepage's Recent Research cards are drawn on
+   white and have no dark versions. In the dark scheme their white boxes are
+   dimmed to 82% brightness, with a little contrast back, so they do not glare
+   against the night-blue page (the owner's choice of 2026-12-05). The figure
+   box is the first child of each card (_pages/about.md). */
+
+html[data-theme="dark"] .research-card > div:first-child {
+  filter: brightness(0.82) contrast(1.08);
+}
