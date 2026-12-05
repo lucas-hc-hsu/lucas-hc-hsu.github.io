@@ -19,8 +19,9 @@
    with top: 50% / translateY(-50%). The SVG is 120% of that box; in its units the photo's
    radius is 100. Static: nothing moves, so reduced motion needs nothing.
 
-   Phones (below 600px, the site's $small): no wreath, only the plain photo (the owner's
-   choice of 2026-12-05). From 600px to 924px the 72px photo keeps the small wreath. */
+   Below 830px: no wreath, only the plain photo (the owner's choice of 2026-12-05, first
+   below 600px, then below 830px). From 830px to 924px the 72px photo keeps the small
+   wreath; from 925px up the full wreath. */
 
 .author__avatar {
   position: relative;
@@ -78,8 +79,8 @@ html[data-theme="dark"] .christmas-pine-reindeer-bands-wreath {
   .christmas-pine-reindeer-bands-fine { display: inline; }
 }
 
-/* phones (below 600px, the site's $small): no wreath, only the plain photo */
-@media (max-width: 37.49em) {
+/* below 830px: no wreath, only the plain photo */
+@media (max-width: 51.865em) {
   .christmas-pine-reindeer-bands-wreath { display: none; }
 }
 
