@@ -3,15 +3,21 @@
    ========================================================================== */
 
 /* The research-focus card on the homepage (_pages/about.md): a title, three
-   looping animations side by side (conversational AI, information retrieval,
-   multimodal LLMs), then one sentence on the research. The animations are
-   paper-animation videos, so paperAnimations in assets/js/_main.js loads each
-   one only when it comes near the screen, pauses it off screen, and shows its
-   still with a play button on a data-saver connection or under reduced motion.
+   animations side by side (conversational AI, information retrieval,
+   multimodal LLMs), then one sentence on the research.
+
+   The animations rest on their finished frames and play only while the
+   pointer is over them, or after a tap, Enter or Space (assets/js/research-
+   focus.js); a thin progress bar under each, with a small play mark, is the
+   cue that they are animations (the owner's choices of 2026-12-05). Nothing
+   downloads until an animation is played.
+
+   Each animation comes twice, drawn on a white card and on a dark card; the
+   site's colour scheme (html[data-theme]) shows one and hides the other, so
+   the dark scheme has no bright white blocks.
 
    Below 600px the animations and the sentence give way to three pairs of
-   icons, one per area (the owner's choices of 2026-12-05). A hidden video
-   never reaches the screen, so a phone downloads none of them. */
+   icons, one per area (the owner's choices of 2026-12-05). */
 
 .research-focus {
   margin: 1.4em 0 0.5em;
@@ -50,15 +56,87 @@ html[data-theme="dark"] .research-focus {
   margin: 4px 0 16px;
 }
 
-/* the videos are white cards whatever the scheme; the box is reserved from the
-   width and height attributes (1080 x 804) before anything loads */
-.research-focus video.paper-animation {
+.research-focus__tile {
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+
+  --research-focus-track: rgba(30, 40, 53, 0.14);
+  --research-focus-fill: #2F64A8;
+  --research-focus-ring: #B7C5D4;
+}
+
+/* the box is reserved from the width and height attributes (1080 x 804)
+   before anything loads */
+.research-focus__video {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid #D3DCE6;
   border-radius: 8px;
   background: #FFFFFF;
+  transition: box-shadow 0.2s ease;
+}
+
+.research-focus__tile:hover .research-focus__video,
+.research-focus__tile.is-playing .research-focus__video {
+  box-shadow: 0 0 0 1px var(--research-focus-ring);
+}
+
+.research-focus__tile:focus-visible .research-focus__video {
+  box-shadow: 0 0 0 2px var(--research-focus-fill);
+}
+
+/* one copy per scheme: white cards in light, dark cards in dark */
+.research-focus__dark {
+  display: none;
+}
+
+.research-focus__dark .research-focus__video {
+  border-color: #2E3B50;
+  background: #1C2534;
+}
+
+html[data-theme="dark"] .research-focus__dark {
+  display: block;
+
+  --research-focus-track: rgba(255, 255, 255, 0.16);
+  --research-focus-fill: #8DB6EC;
+  --research-focus-ring: #6A7B92;
+}
+
+html[data-theme="dark"] .research-focus__light {
+  display: none;
+}
+
+/* the cue: a small play mark and a thin bar that fills while the animation plays */
+.research-focus__progress {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+}
+
+.research-focus__progress-mark {
+  color: var(--research-focus-fill);
+  font-size: 10px;
+  line-height: 1;
+}
+
+.research-focus__progress-track {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--research-focus-track);
+}
+
+.research-focus__progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--research-focus-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 
 /* the phone version: three pairs of icons with the area's name */
