@@ -1,13 +1,14 @@
 /* December (Christmas) theme: Wreath around the profile photo.
-   Picked from candidate 50 (Ink Reindeer Bands, Pale by Day) of the December 2026 candidate
+   Picked from candidate 53 (Pine Reindeer Bands) of the December 2026 candidate
    gallery, which is kept locally and not committed; the class prefix was
-   renamed from xmas50- on the way in. */
+   renamed from xmas53- on the way in. */
 
-/* Candidate 50, Ink Reindeer Bands, Pale by Day: profile photo frame (E07).
+/* Candidate 53, Pine Reindeer Bands: profile photo frame (E07).
 
-   Candidate 50 is candidate 49 with light mode reversed: pale grey-blue wool with ink
-   reindeer, red and gold trees and the red diamond chain, close to the white page. Dark
-   mode is the same near-black as 49.
+   Candidate 53 is candidate 49 on very deep pine green instead of near-black, with the
+   same red, cream and gold: a little more Christmas green, still close in lightness to
+   the night-blue page. Light mode is reversed to pale grey-green wool with deep pine
+   reindeer.
 
    Medium width, as in the other sweater wreaths: the ring runs from 0.84 to 1.08 of the
    photo's radius (about 23px at 1440). Figures stand upright at both 12 and 6 o'clock:
@@ -16,13 +17,16 @@
    Geometry, as in the other wreath candidates: the overlay is the photo's own box (97% of
    the column, at most 194px from 925px up; the full 72px cell below), centred on the <img>
    with top: 50% / translateY(-50%). The SVG is 120% of that box; in its units the photo's
-   radius is 100. Static: nothing moves, so reduced motion needs nothing. */
+   radius is 100. Static: nothing moves, so reduced motion needs nothing.
+
+   Phones (below 600px, the site's $small): no wreath, only the plain photo (the owner's
+   choice of 2026-12-05). From 600px to 924px the 72px photo keeps the small wreath. */
 
 .author__avatar {
   position: relative;
 }
 
-.christmas-ink-reindeer-bands-wreath {
+.christmas-pine-reindeer-bands-wreath {
   display: block;
   position: absolute;
   left: 0;
@@ -32,32 +36,32 @@
   transform: translateY(-50%);
   pointer-events: none;
 
-  --christmas-ink-reindeer-bands-wool       : #DDE3EB;
-  --christmas-ink-reindeer-bands-knit       : rgba(30, 48, 80, 0.07);
-  --christmas-ink-reindeer-bands-rib-ground : #C8D0DC;
-  --christmas-ink-reindeer-bands-rib        : #E8ECF2;
-  --christmas-ink-reindeer-bands-red        : #B24A55;
-  --christmas-ink-reindeer-bands-white      : #283246;
-  --christmas-ink-reindeer-bands-gold       : #A6864A;
+  --christmas-pine-reindeer-bands-wool       : #DCE5E0;
+  --christmas-pine-reindeer-bands-knit       : rgba(20, 60, 45, 0.07);
+  --christmas-pine-reindeer-bands-rib-ground : #C6D3CC;
+  --christmas-pine-reindeer-bands-rib        : #E7EEEA;
+  --christmas-pine-reindeer-bands-red        : #B24A55;
+  --christmas-pine-reindeer-bands-white      : #22413A;
+  --christmas-pine-reindeer-bands-gold       : #A6864A;
 }
-html[data-theme="dark"] .christmas-ink-reindeer-bands-wreath {
-  --christmas-ink-reindeer-bands-wool       : #10151E;
-  --christmas-ink-reindeer-bands-knit       : rgba(255, 255, 255, 0.05);
-  --christmas-ink-reindeer-bands-rib-ground : #0B0F16;
-  --christmas-ink-reindeer-bands-rib        : #222A38;
-  --christmas-ink-reindeer-bands-red        : #A43D4A;
-  --christmas-ink-reindeer-bands-white      : #E8E2D6;
-  --christmas-ink-reindeer-bands-gold       : #CDA95E;
+html[data-theme="dark"] .christmas-pine-reindeer-bands-wreath {
+  --christmas-pine-reindeer-bands-wool       : #12201B;
+  --christmas-pine-reindeer-bands-knit       : rgba(255, 255, 255, 0.05);
+  --christmas-pine-reindeer-bands-rib-ground : #0C1613;
+  --christmas-pine-reindeer-bands-rib        : #22352E;
+  --christmas-pine-reindeer-bands-red        : #A8414E;
+  --christmas-pine-reindeer-bands-white      : #E8E2D6;
+  --christmas-pine-reindeer-bands-gold       : #CDA95E;
 }
 
 @media (min-width: 57.8125em) {
-  .christmas-ink-reindeer-bands-wreath {
+  .christmas-pine-reindeer-bands-wreath {
     width: 97%;
     max-width: 194px;
   }
 }
 
-.christmas-ink-reindeer-bands-wreath-art {
+.christmas-pine-reindeer-bands-wreath-art {
   display: block;
   position: absolute;
   left: -10%;
@@ -66,39 +70,44 @@ html[data-theme="dark"] .christmas-ink-reindeer-bands-wreath {
   height: 120%;
   overflow: visible;
 }
-.christmas-ink-reindeer-bands-wreath * { pointer-events: none; }
+.christmas-pine-reindeer-bands-wreath * { pointer-events: none; }
 
 /* the 72px photo: fine detail off */
-.christmas-ink-reindeer-bands-fine { display: none; }
+.christmas-pine-reindeer-bands-fine { display: none; }
 @media (min-width: 57.8125em) {
-  .christmas-ink-reindeer-bands-fine { display: inline; }
+  .christmas-pine-reindeer-bands-fine { display: inline; }
+}
+
+/* phones (below 600px, the site's $small): no wreath, only the plain photo */
+@media (max-width: 37.49em) {
+  .christmas-pine-reindeer-bands-wreath { display: none; }
 }
 
 /* the ribbed neckline and the wool, with a faint knitted V texture */
-.christmas-ink-reindeer-bands-rib-ground { fill: none; stroke: var(--christmas-ink-reindeer-bands-rib-ground); stroke-width: 2.6; }
-.christmas-ink-reindeer-bands-rib        { fill: none; stroke: var(--christmas-ink-reindeer-bands-rib); stroke-width: 0.8; stroke-linecap: round; }
-.christmas-ink-reindeer-bands-wool       { fill: none; stroke: var(--christmas-ink-reindeer-bands-wool); stroke-width: 21.4; }
-.christmas-ink-reindeer-bands-knit       { fill: none; stroke: var(--christmas-ink-reindeer-bands-knit); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+.christmas-pine-reindeer-bands-rib-ground { fill: none; stroke: var(--christmas-pine-reindeer-bands-rib-ground); stroke-width: 2.6; }
+.christmas-pine-reindeer-bands-rib        { fill: none; stroke: var(--christmas-pine-reindeer-bands-rib); stroke-width: 0.8; stroke-linecap: round; }
+.christmas-pine-reindeer-bands-wool       { fill: none; stroke: var(--christmas-pine-reindeer-bands-wool); stroke-width: 21.4; }
+.christmas-pine-reindeer-bands-knit       { fill: none; stroke: var(--christmas-pine-reindeer-bands-knit); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* the bands: a row of dots, gold waves, the motifs, a red diamond chain on a gold line */
-.christmas-ink-reindeer-bands-dot-red   { fill: var(--christmas-ink-reindeer-bands-red); }
-.christmas-ink-reindeer-bands-dot-white { fill: var(--christmas-ink-reindeer-bands-white); }
-.christmas-ink-reindeer-bands-dot-gold  { fill: var(--christmas-ink-reindeer-bands-gold); }
-.christmas-ink-reindeer-bands-wave      { fill: none; stroke: var(--christmas-ink-reindeer-bands-gold); stroke-width: 0.62; stroke-linejoin: round; }
-.christmas-ink-reindeer-bands-chain-line { fill: none; stroke: var(--christmas-ink-reindeer-bands-gold); stroke-width: 0.5; }
-.christmas-ink-reindeer-bands-red-line  { fill: var(--christmas-ink-reindeer-bands-wool); stroke: var(--christmas-ink-reindeer-bands-red); stroke-width: 0.85; stroke-linejoin: round; }
-.christmas-ink-reindeer-bands-red-fill   { fill: var(--christmas-ink-reindeer-bands-red); }
-.christmas-ink-reindeer-bands-gold-fill  { fill: var(--christmas-ink-reindeer-bands-gold); }
-.christmas-ink-reindeer-bands-white-fill { fill: var(--christmas-ink-reindeer-bands-white); }
-.christmas-ink-reindeer-bands-antler     { fill: none; stroke: var(--christmas-ink-reindeer-bands-white); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
-.christmas-ink-reindeer-bands-cut        { fill: none; stroke: var(--christmas-ink-reindeer-bands-wool); stroke-width: 0.42; stroke-linecap: round; stroke-linejoin: round; }
+.christmas-pine-reindeer-bands-dot-red   { fill: var(--christmas-pine-reindeer-bands-red); }
+.christmas-pine-reindeer-bands-dot-white { fill: var(--christmas-pine-reindeer-bands-white); }
+.christmas-pine-reindeer-bands-dot-gold  { fill: var(--christmas-pine-reindeer-bands-gold); }
+.christmas-pine-reindeer-bands-wave      { fill: none; stroke: var(--christmas-pine-reindeer-bands-gold); stroke-width: 0.62; stroke-linejoin: round; }
+.christmas-pine-reindeer-bands-chain-line { fill: none; stroke: var(--christmas-pine-reindeer-bands-gold); stroke-width: 0.5; }
+.christmas-pine-reindeer-bands-red-line  { fill: var(--christmas-pine-reindeer-bands-wool); stroke: var(--christmas-pine-reindeer-bands-red); stroke-width: 0.85; stroke-linejoin: round; }
+.christmas-pine-reindeer-bands-red-fill   { fill: var(--christmas-pine-reindeer-bands-red); }
+.christmas-pine-reindeer-bands-gold-fill  { fill: var(--christmas-pine-reindeer-bands-gold); }
+.christmas-pine-reindeer-bands-white-fill { fill: var(--christmas-pine-reindeer-bands-white); }
+.christmas-pine-reindeer-bands-antler     { fill: none; stroke: var(--christmas-pine-reindeer-bands-white); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+.christmas-pine-reindeer-bands-cut        { fill: none; stroke: var(--christmas-pine-reindeer-bands-wool); stroke-width: 0.42; stroke-linecap: round; stroke-linejoin: round; }
 
 /* the 72px photo: the wool, a red and a gold line, twelve dots */
-.christmas-ink-reindeer-bands-mini-wool { fill: none; stroke: var(--christmas-ink-reindeer-bands-wool); stroke-width: 23.6; }
-.christmas-ink-reindeer-bands-mini-red  { fill: none; stroke: var(--christmas-ink-reindeer-bands-red); stroke-width: 2.6; }
-.christmas-ink-reindeer-bands-mini-gold { fill: none; stroke: var(--christmas-ink-reindeer-bands-gold); stroke-width: 1.6; }
-.christmas-ink-reindeer-bands-mini-dot  { fill: var(--christmas-ink-reindeer-bands-white); }
-.christmas-ink-reindeer-bands-mini { display: inline; }
+.christmas-pine-reindeer-bands-mini-wool { fill: none; stroke: var(--christmas-pine-reindeer-bands-wool); stroke-width: 23.6; }
+.christmas-pine-reindeer-bands-mini-red  { fill: none; stroke: var(--christmas-pine-reindeer-bands-red); stroke-width: 2.6; }
+.christmas-pine-reindeer-bands-mini-gold { fill: none; stroke: var(--christmas-pine-reindeer-bands-gold); stroke-width: 1.6; }
+.christmas-pine-reindeer-bands-mini-dot  { fill: var(--christmas-pine-reindeer-bands-white); }
+.christmas-pine-reindeer-bands-mini { display: inline; }
 @media (min-width: 57.8125em) {
-  .christmas-ink-reindeer-bands-mini { display: none; }
+  .christmas-pine-reindeer-bands-mini { display: none; }
 }
