@@ -1,0 +1,50 @@
+/* ==========================================================================
+   RESEARCH FOCUS
+   ========================================================================== */
+
+/* The research-focus card on the homepage (_pages/about.md): a title, three
+   looping animations side by side (conversational AI, information retrieval,
+   multimodal LLMs), then one sentence on the research. The animations are
+   paper-animation videos, so paperAnimations in assets/js/_main.js loads each
+   one only when it comes near the screen, pauses it off screen, and shows its
+   still with a play button on a data-saver connection or under reduced motion.
+
+   Below 600px the animations are not shown, only the title and the sentence
+   (the owner's choice of 2026-12-05). A hidden video never reaches the screen,
+   so a phone downloads none of them. */
+
+.research-focus {
+  margin: 1.4em 0 0.5em;
+  padding: 16px 18px 2px;
+  border: 1px solid var(--global-border-color);
+  border-radius: 10px;
+}
+
+.research-focus__title {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.research-focus__animations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 4px 0 16px;
+}
+
+/* the videos are white cards whatever the scheme; the box is reserved from the
+   width and height attributes (1080 x 804) before anything loads */
+.research-focus video.paper-animation {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #D3DCE6;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+@media (max-width: 37.49em) {
+  .research-focus__animations {
+    display: none;
+  }
+}
