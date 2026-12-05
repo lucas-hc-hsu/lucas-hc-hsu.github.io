@@ -9,15 +9,33 @@
    one only when it comes near the screen, pauses it off screen, and shows its
    still with a play button on a data-saver connection or under reduced motion.
 
-   Below 600px the animations are not shown, only the title and the sentence
-   (the owner's choice of 2026-12-05). A hidden video never reaches the screen,
-   so a phone downloads none of them. */
+   Below 600px the animations and the sentence give way to three pairs of
+   icons, one per area (the owner's choices of 2026-12-05). A hidden video
+   never reaches the screen, so a phone downloads none of them. */
 
 .research-focus {
   margin: 1.4em 0 0.5em;
   padding: 16px 18px 2px;
   border: 1px solid var(--global-border-color);
   border-radius: 10px;
+
+  /* the areas' colours, as in the animations: conversation blue, retrieval
+     amber, multimodal rose */
+  --research-focus-conversation-line: #2F64A8;
+  --research-focus-conversation-fill: #E4EDF8;
+  --research-focus-retrieval-line: #9A6210;
+  --research-focus-retrieval-fill: #FBF0D9;
+  --research-focus-text-and-images-line: #A23E78;
+  --research-focus-text-and-images-fill: #F7E6F0;
+}
+
+html[data-theme="dark"] .research-focus {
+  --research-focus-conversation-line: #8DB6EC;
+  --research-focus-conversation-fill: rgba(120, 170, 235, 0.15);
+  --research-focus-retrieval-line: #E3B464;
+  --research-focus-retrieval-fill: rgba(232, 184, 102, 0.15);
+  --research-focus-text-and-images-line: #E39CC8;
+  --research-focus-text-and-images-fill: rgba(222, 140, 190, 0.15);
 }
 
 .research-focus__title {
@@ -43,8 +61,73 @@
   background: #FFFFFF;
 }
 
+/* the phone version: three pairs of icons with the area's name */
+.research-focus__icons {
+  display: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.research-focus__area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.research-focus__pair {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 54px;
+  padding: 0 10px;
+  border: 1px solid var(--research-focus-area-line);
+  border-radius: 12px;
+  background: var(--research-focus-area-fill);
+  color: var(--research-focus-area-line);
+}
+
+.research-focus__glyph {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.research-focus__joint {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.research-focus__label {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.research-focus__area--conversation {
+  --research-focus-area-line: var(--research-focus-conversation-line);
+  --research-focus-area-fill: var(--research-focus-conversation-fill);
+}
+
+.research-focus__area--retrieval {
+  --research-focus-area-line: var(--research-focus-retrieval-line);
+  --research-focus-area-fill: var(--research-focus-retrieval-fill);
+}
+
+.research-focus__area--text-and-images {
+  --research-focus-area-line: var(--research-focus-text-and-images-line);
+  --research-focus-area-fill: var(--research-focus-text-and-images-fill);
+}
+
 @media (max-width: 37.49em) {
-  .research-focus__animations {
+  .research-focus__animations,
+  .research-focus__sentence {
     display: none;
+  }
+
+  .research-focus__icons {
+    display: grid;
   }
 }
