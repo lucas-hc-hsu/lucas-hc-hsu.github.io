@@ -1,30 +1,37 @@
 /* December (Christmas) theme: Title mark beside the site name, below $doodle-band-min-width.
-   Picked from candidate 12 (Watercolour Winter) of the December 2026 candidate
+   Picked from candidate 31 (Fairy-Light Tree) of the December 2026 candidate
    gallery, which is kept locally and not committed; the class prefix was
-   renamed from xmas12- on the way in. */
+   renamed from xmas31- on the way in. */
 
-/* Candidate 12, Watercolour Winter: E02 title mark (below 1375px).
+/* Candidate 31, Fairy-Light Tree: E02 title mark (below 1375px).
 
-   A small painted fir: three drooping tiers laid down as separate transparent
-   washes (pine at the bottom, sea-glass teal, sage on top), so where a tier
-   overlaps the one below it the colour deepens like a glaze. The watercolour
-   filter wobbles every edge, adds paper grain and a darker pooled rim, so the
-   silhouette stays crisp enough for 36 to 40px without a ruled line anywhere.
-   A five-point star in ochre sits on a soft warm bloom at the top.
+   Candidate 31 is the soft-light tree: a quiet dark-sage silhouette wrapped three
+   and a half times in a zigzag string of sixteen small lights (amber, rose, pale
+   blue, warm white), each a small core in a radial-gradient halo. The halos fade
+   up and down over 3.2 to 4.8 s in five phases, so the string never pulses as one
+   and nothing changes faster than once a second. A star with a halo on top, and a
+   faint warm pool of light on three presents underneath.
 
-   Both schemes: deep washes on the white paper; lighter washes on the slate,
-   where the darker rim still outlines each tier.
+   Colours stay close to the page: sage and slate greens a step away from the
+   night-blue or snow-white ground, with greyed rose, gold and blue for the
+   ornaments, so the mark sits beside the name without competing with it. */
 
-   Motion: only the warm bloom behind the star breathes, over 6 s.
-   Reduced motion: still. */
-
-.christmas-watercolour-winter-mark {
-  --christmas-watercolour-winter-mark-t1    : #74A88E;
-  --christmas-watercolour-winter-mark-t2    : #3E8577;
-  --christmas-watercolour-winter-mark-t3    : #2C6558;
-  --christmas-watercolour-winter-mark-trunk : #8A6A4E;
-  --christmas-watercolour-winter-mark-star  : #CF912F;
-  --christmas-watercolour-winter-mark-glow  : #F2C879;
+.christmas-fairy-light-tree-mark {
+  --christmas-fairy-light-tree-tree1     : #6E9486;
+  --christmas-fairy-light-tree-tree2     : #5D8476;
+  --christmas-fairy-light-tree-tree3     : #4D7366;
+  --christmas-fairy-light-tree-trunk     : #7A5E46;
+  --christmas-fairy-light-tree-string    : #7D6A45;
+  --christmas-fairy-light-tree-amber     : #D99A2B;
+  --christmas-fairy-light-tree-rose      : #C9707E;
+  --christmas-fairy-light-tree-blue      : #5E86BE;
+  --christmas-fairy-light-tree-white     : #C79A4A;
+  --christmas-fairy-light-tree-star      : #C8962E;
+  --christmas-fairy-light-tree-warm      : #F2C879;
+  --christmas-fairy-light-tree-gift-rose : #C08A92;
+  --christmas-fairy-light-tree-gift-blue : #7F94B4;
+  --christmas-fairy-light-tree-gift-sage : #9AB5A9;
+  --christmas-fairy-light-tree-ribbon    : #F4E3B8;
 
   width: 2.22em;
   height: 2.22em;
@@ -34,34 +41,62 @@
   overflow: hidden;
   pointer-events: none;
 }
-html[data-theme="dark"] .christmas-watercolour-winter-mark {
-  --christmas-watercolour-winter-mark-t1    : #AEDAC4;
-  --christmas-watercolour-winter-mark-t2    : #75BBA9;
-  --christmas-watercolour-winter-mark-t3    : #4F9A88;
-  --christmas-watercolour-winter-mark-trunk : #C2A285;
-  --christmas-watercolour-winter-mark-star  : #F4C978;
-  --christmas-watercolour-winter-mark-glow  : #F2C879;
+html[data-theme="dark"] .christmas-fairy-light-tree-mark {
+  --christmas-fairy-light-tree-tree1     : #557A6F;
+  --christmas-fairy-light-tree-tree2     : #4A6C62;
+  --christmas-fairy-light-tree-tree3     : #405F56;
+  --christmas-fairy-light-tree-trunk     : #8C735E;
+  --christmas-fairy-light-tree-string    : #9C8A62;
+  --christmas-fairy-light-tree-amber     : #F6C26B;
+  --christmas-fairy-light-tree-rose      : #F0A6B0;
+  --christmas-fairy-light-tree-blue      : #A6C6F0;
+  --christmas-fairy-light-tree-white     : #FFF4DC;
+  --christmas-fairy-light-tree-star      : #F4CF7E;
+  --christmas-fairy-light-tree-warm      : #F2C879;
+  --christmas-fairy-light-tree-gift-rose : #AE7C85;
+  --christmas-fairy-light-tree-gift-blue : #71879F;
+  --christmas-fairy-light-tree-gift-sage : #7C9A8E;
+  --christmas-fairy-light-tree-ribbon    : #E8D7A8;
 }
 
-.christmas-watercolour-winter-mark * { pointer-events: none; }
+.christmas-fairy-light-tree-mark * { pointer-events: none; }
 
-.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-t1    { fill: var(--christmas-watercolour-winter-mark-t1); }
-.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-t2    { fill: var(--christmas-watercolour-winter-mark-t2); }
-.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-t3    { fill: var(--christmas-watercolour-winter-mark-t3); }
-.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-trunk { fill: var(--christmas-watercolour-winter-mark-trunk); }
-.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-star  { fill: var(--christmas-watercolour-winter-mark-star); }
-.christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-glow  {
-  fill: var(--christmas-watercolour-winter-mark-glow);
-  opacity: 0.55;
-  animation: christmas-watercolour-winter-mark-breathe 6s ease-in-out infinite alternate;
-}
-html[data-theme="dark"] .christmas-watercolour-winter-mark .christmas-watercolour-winter-mark-glow { opacity: 0.4; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-tree1 { fill: var(--christmas-fairy-light-tree-tree1); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-tree2 { fill: var(--christmas-fairy-light-tree-tree2); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-tree3 { fill: var(--christmas-fairy-light-tree-tree3); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-trunk { fill: var(--christmas-fairy-light-tree-trunk); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-amber { fill: var(--christmas-fairy-light-tree-amber); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-rose { fill: var(--christmas-fairy-light-tree-rose); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-blue { fill: var(--christmas-fairy-light-tree-blue); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-white { fill: var(--christmas-fairy-light-tree-white); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-star { fill: var(--christmas-fairy-light-tree-star); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-gift-rose { fill: var(--christmas-fairy-light-tree-gift-rose); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-gift-blue { fill: var(--christmas-fairy-light-tree-gift-blue); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-gift-sage { fill: var(--christmas-fairy-light-tree-gift-sage); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-ribbon { fill: var(--christmas-fairy-light-tree-ribbon); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-string { fill: none; stroke: var(--christmas-fairy-light-tree-string); stroke-width: 0.45; stroke-linejoin: round; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-stop-amber { stop-color: var(--christmas-fairy-light-tree-amber); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-stop-rose  { stop-color: var(--christmas-fairy-light-tree-rose); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-stop-blue  { stop-color: var(--christmas-fairy-light-tree-blue); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-stop-white { stop-color: var(--christmas-fairy-light-tree-white); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-stop-warm  { stop-color: var(--christmas-fairy-light-tree-warm); }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-halo { opacity: 0.55; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-pool { opacity: 0.14; }
+html[data-theme="dark"] .christmas-fairy-light-tree-mark .christmas-fairy-light-tree-pool { opacity: 0.22; }
 
-@keyframes christmas-watercolour-winter-mark-breathe {
-  from { opacity: 0.25; }
-  to   { opacity: 0.6; }
+/* each light fades up and down over 3.2 to 4.8 s, five phases, so the string never pulses as one */
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-glow { opacity: 0.55; animation: christmas-fairy-light-tree-fade 4s ease-in-out infinite alternate; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-p0 { animation-duration: 3.2s; animation-delay: -0.4s; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-p1 { animation-duration: 4.4s; animation-delay: -2.1s; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-p2 { animation-duration: 3.7s; animation-delay: -3.3s; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-p3 { animation-duration: 4.8s; animation-delay: -1.2s; }
+.christmas-fairy-light-tree-mark .christmas-fairy-light-tree-p4 { animation-duration: 4.1s; animation-delay: -2.8s; }
+
+@keyframes christmas-fairy-light-tree-fade {
+  from { opacity: 0.2; }
+  to   { opacity: 0.95; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .christmas-watercolour-winter-mark, .christmas-watercolour-winter-mark * { animation: none !important; }
+  .christmas-fairy-light-tree-mark, .christmas-fairy-light-tree-mark * { animation: none !important; }
 }
