@@ -15,8 +15,7 @@ folder. The newer themes keep theirs under `_sass/seasonal/<name>/` and
 `_includes/seasonal/<name>/` (see "Adding a month" below). The 2024 Christmas
 theme, now `christmas-2024`, predates that layout: `_sass/_christmas.scss` holds
 the candy-cane borders, snowfall, sleighs and wreath, with their images in
-`images/christmas/`, and what it covers is documented in
-[`_christmas_theme_backup/CHRISTMAS_THEME_GUIDE.md`](../../_christmas_theme_backup/CHRISTMAS_THEME_GUIDE.md).
+`images/christmas/`.
 
 ## The seasonal plan
 
