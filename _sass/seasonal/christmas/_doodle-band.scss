@@ -1,41 +1,29 @@
 /* December (Christmas) theme: Doodle band between the site name and the menu, from $doodle-band-min-width up.
-   Picked from candidate 5 (Nordic Knit) of the December 2026 candidate
+   Picked from candidate 58 (Stargazing Reindeer) of the December 2026 candidate
    gallery, which is kept locally and not committed; the class prefix was
-   renamed from xmas5- on the way in. */
+   renamed from xmas58- on the way in. */
 
-/* Candidate 5, Nordic Knit: E03 doodle band.
-   A row from a Fair Isle sweater: a knitted reindeer on a snow drift, facing a
-   little berry-red tree with a gold star, and the single "lice" stitches of a
-   Norwegian lusekofte scattered in the sky like snow. From 1600px up, where the
-   clear space is wide enough, a second reindeer faces the first across the tree,
-   the symmetric reindeer-tree-reindeer row of a real yoke.
+/* Candidate 58, Stargazing Reindeer: E03 doodle band.
+   Candidate 5's knitted band with the reindeer back to back and their noses
+   lifted, each looking up at a gold star in the sky above it. Below 1600px
+   only the right one and its star show. The lice stitch nearest each star was
+   left out so the star stands alone.
 
-   One SVG, drawn at 1px per unit and pinned to the band's right edge
-   (xMaxYMid slice), so the motifs keep their pixel grid at every width and a
-   narrower band simply crops the left end. Every motif is a chart of 2.5px
-   square stitches with a hairline gap, so it reads as knitting.
+   Positions in view-box units: left reindeer 252 to 287 with its star at
+   (255.4, 14.5) (from 1600px up), tree 293.5 to 311, right reindeer 317.5 to
+   352.5 with its star at (349.6, 14.5). The site name ends at 278 at 1375px
+   and at 243 at 1600px; the stars sit above the name's line.
 
-   Keeping off the name: at 1375px the name reaches x = 278 in view-box units;
-   the tree starts at 293.5. Left of that line only the lice stitches (above
-   y = 27) and the snow drift (below y = 61) are drawn; the drift fades to
-   nothing under the name.
+   Motion: the reindeer stand still; the two stars breathe slowly out of step
+   (4.8 s and 6.2 s), with the lice stitches as in candidate 5. */
 
-   Both schemes: dark ink would vanish on the navy ground, so the reindeer and
-   the snow are wool cream in dark and navy in light; the tree is berry red in
-   both (lighter on navy), the star gold.
-
-   Motion: about every 12 s the reindeer gathers and takes one slow leap (about
-   1.9 s, 10px up, nose lifting); the second reindeer leaps half a cycle later.
-   Three lice stitches fade softly up and down over 5 to 7 s, out of phase. The
-   reindeer is the one shape that answers the hover, with the greeting. */
-
-.christmas-nordic-knit-band {
-  --christmas-nordic-knit-band-deer      : #24365E;
-  --christmas-nordic-knit-band-tree      : #A3263A;
-  --christmas-nordic-knit-band-star      : #B8861B;
-  --christmas-nordic-knit-band-snow      : #8E9AB3;
-  --christmas-nordic-knit-band-lice      : #24365E;
-  --christmas-nordic-knit-band-lice-op   : 0.4;
+.christmas-stargazing-reindeer-band {
+  --christmas-stargazing-reindeer-band-deer      : #24365E;
+  --christmas-stargazing-reindeer-band-tree      : #A3263A;
+  --christmas-stargazing-reindeer-band-star      : #B8861B;
+  --christmas-stargazing-reindeer-band-snow      : #8E9AB3;
+  --christmas-stargazing-reindeer-band-lice      : #24365E;
+  --christmas-stargazing-reindeer-band-lice-op   : 0.4;
 
   position: absolute;
   inset: 0;
@@ -45,71 +33,54 @@
   overflow: hidden;
   pointer-events: none;
 }
-html[data-theme="dark"] .christmas-nordic-knit-band {
-  --christmas-nordic-knit-band-deer      : #EFE5D2;
-  --christmas-nordic-knit-band-tree      : #D9535F;
-  --christmas-nordic-knit-band-star      : #F2C462;
-  --christmas-nordic-knit-band-snow      : #C9D1E3;
-  --christmas-nordic-knit-band-lice      : #EFE5D2;
-  --christmas-nordic-knit-band-lice-op   : 0.62;
+html[data-theme="dark"] .christmas-stargazing-reindeer-band {
+  --christmas-stargazing-reindeer-band-deer      : #EFE5D2;
+  --christmas-stargazing-reindeer-band-tree      : #D9535F;
+  --christmas-stargazing-reindeer-band-star      : #F2C462;
+  --christmas-stargazing-reindeer-band-snow      : #C9D1E3;
+  --christmas-stargazing-reindeer-band-lice      : #EFE5D2;
+  --christmas-stargazing-reindeer-band-lice-op   : 0.62;
 }
 
-.christmas-nordic-knit-band * { pointer-events: none; }
-/* the reindeer carries the greeting tooltip */
-.christmas-nordic-knit-band .christmas-nordic-knit-band-deer-hit { pointer-events: visiblePainted; }
+.christmas-stargazing-reindeer-band * { pointer-events: none; }
+/* the reindeer that is always shown carries the greeting tooltip */
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-deer-hit { pointer-events: visiblePainted; }
 
-.christmas-nordic-knit-band .christmas-nordic-knit-band-snow-stop { stop-color: var(--christmas-nordic-knit-band-snow); }
-.christmas-nordic-knit-band .christmas-nordic-knit-band-snow      { fill: url(#christmas-nordic-knit-band-snowfade); }
-.christmas-nordic-knit-band .christmas-nordic-knit-band-tree-ink  { fill: var(--christmas-nordic-knit-band-tree); }
-.christmas-nordic-knit-band .christmas-nordic-knit-band-star      { fill: var(--christmas-nordic-knit-band-star); }
-.christmas-nordic-knit-band .christmas-nordic-knit-band-deer-ink  { fill: var(--christmas-nordic-knit-band-deer); }
-.christmas-nordic-knit-band .christmas-nordic-knit-band-lice      { fill: var(--christmas-nordic-knit-band-lice); opacity: var(--christmas-nordic-knit-band-lice-op); }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-snow-stop { stop-color: var(--christmas-stargazing-reindeer-band-snow); }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-snow      { fill: url(#christmas-stargazing-reindeer-band-snowfade); }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-tree-ink  { fill: var(--christmas-stargazing-reindeer-band-tree); }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-star,
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-skystar   { fill: var(--christmas-stargazing-reindeer-band-star); }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-deer-ink  { fill: var(--christmas-stargazing-reindeer-band-deer); }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-lice      { fill: var(--christmas-stargazing-reindeer-band-lice); opacity: var(--christmas-stargazing-reindeer-band-lice-op); }
 
 /* the second reindeer only where the clear space can hold three motifs */
-.christmas-nordic-knit-band .christmas-nordic-knit-band-wide { display: none; }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-wide { display: none; }
 @media (min-width: 1600px) {
-  .christmas-nordic-knit-band .christmas-nordic-knit-band-wide { display: inline; }
+  .christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-wide   { display: inline; }
+  .christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-narrow { display: none; }
 }
 
 /* Animation
    ========================================================================== */
 
-.christmas-nordic-knit-band .christmas-nordic-knit-band-deer-r,
-.christmas-nordic-knit-band .christmas-nordic-knit-band-deer-l {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-.christmas-nordic-knit-band .christmas-nordic-knit-band-deer-r { animation: christmas-nordic-knit-band-leap-left 12s ease-in-out infinite; }
-.christmas-nordic-knit-band .christmas-nordic-knit-band-deer-l { animation: christmas-nordic-knit-band-leap-right 12s ease-in-out -6s infinite; }
-
-/* gather, rise with the nose up, float, land on the forelegs, settle */
-@keyframes christmas-nordic-knit-band-leap-left {
-  0%, 83%  { transform: translateY(0) rotate(0deg) scaleY(1); }
-  86%      { transform: translateY(0.5px) rotate(1deg) scaleY(0.95); }
-  90%      { transform: translateY(-9px) rotate(-7deg) scaleY(1.02); }
-  93%      { transform: translateY(-10px) rotate(-2deg) scaleY(1); }
-  96.5%    { transform: translateY(0) rotate(4deg) scaleY(1); }
-  98.5%    { transform: translateY(0.5px) rotate(0deg) scaleY(0.97); }
-  100%     { transform: translateY(0) rotate(0deg) scaleY(1); }
-}
-@keyframes christmas-nordic-knit-band-leap-right {
-  0%, 83%  { transform: translateY(0) rotate(0deg) scaleY(1); }
-  86%      { transform: translateY(0.5px) rotate(-1deg) scaleY(0.95); }
-  90%      { transform: translateY(-9px) rotate(7deg) scaleY(1.02); }
-  93%      { transform: translateY(-10px) rotate(2deg) scaleY(1); }
-  96.5%    { transform: translateY(0) rotate(-4deg) scaleY(1); }
-  98.5%    { transform: translateY(0.5px) rotate(0deg) scaleY(0.97); }
-  100%     { transform: translateY(0) rotate(0deg) scaleY(1); }
+/* the reindeer stand still and look up; the two gold stars breathe slowly,
+   out of step, never faster than one fade per 2 s */
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-skystar-a { animation: christmas-stargazing-reindeer-band-star-breathe 4.8s ease-in-out infinite; }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-skystar-b { animation: christmas-stargazing-reindeer-band-star-breathe 6.2s ease-in-out -2.6s infinite; }
+@keyframes christmas-stargazing-reindeer-band-star-breathe {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
 }
 
 /* three lice stitches breathe, never faster than one fade per 2.5 s */
-.christmas-nordic-knit-band .christmas-nordic-knit-band-lice-a { animation: christmas-nordic-knit-band-glint 5.2s ease-in-out infinite; }
-.christmas-nordic-knit-band .christmas-nordic-knit-band-lice-c { animation: christmas-nordic-knit-band-glint 6.8s ease-in-out -2.9s infinite; }
-@keyframes christmas-nordic-knit-band-glint {
-  0%, 100% { opacity: var(--christmas-nordic-knit-band-lice-op); }
-  50%      { opacity: calc(var(--christmas-nordic-knit-band-lice-op) * 0.35); }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-lice-a { animation: christmas-stargazing-reindeer-band-glint 5.2s ease-in-out infinite; }
+.christmas-stargazing-reindeer-band .christmas-stargazing-reindeer-band-lice-c { animation: christmas-stargazing-reindeer-band-glint 6.8s ease-in-out -2.9s infinite; }
+@keyframes christmas-stargazing-reindeer-band-glint {
+  0%, 100% { opacity: var(--christmas-stargazing-reindeer-band-lice-op); }
+  50%      { opacity: calc(var(--christmas-stargazing-reindeer-band-lice-op) * 0.35); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .christmas-nordic-knit-band * { animation: none !important; }
+  .christmas-stargazing-reindeer-band * { animation: none !important; }
 }
