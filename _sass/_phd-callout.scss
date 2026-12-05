@@ -2,14 +2,15 @@
    PH.D. CALLOUT
    ========================================================================== */
 
-/* The homepage's Ph.D.-search line (_includes/phd-callout.html) as a callout:
+/* The homepage's Ph.D.-search line (_includes/phd-callout.html) as a callout,
+   under the research-focus card (moved there on 2026-12-05):
    a red bar on the left and a light red tint behind the rocket, the sentence
    and the resume link. The red stays #990000, as it was before (the owner's
    choice). The resume link keeps the outline look of the site's other
    buttons. */
 
 .phd-callout {
-  margin: 0 0 1.2em;
+  margin: 1em 0 1.2em;
   padding: 9px 14px;
   border-left: 4px solid #990000;
   border-radius: 0 8px 8px 0;

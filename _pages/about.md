@@ -12,8 +12,6 @@ redirect_from:
 
 Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica, Taiwan.
 
-{% include phd-callout.html %}
-
 <div class="research-focus" markdown="0">
 <div class="research-focus__title">Research focus</div>
 <div class="research-focus__animations">
@@ -28,6 +26,8 @@ Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica, Taiwan
 <p class="research-focus__sentence">I build language models that hold a conversation, answer from retrieved evidence, and understand text and images together.</p>
 </div>
 <script src="{{ '/assets/js/research-focus.js' | relative_url }}" defer></script>
+
+{% include phd-callout.html %}
 
 ## Recent Research
 
