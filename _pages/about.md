@@ -10,8 +10,9 @@ redirect_from:
   - /about.html
 ---
 
-Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica.<br>
-🚀 <span style="color: #990000; font-weight: bold;">Actively seeking Ph.D. opportunities in the United States!</span> <a href="/files/Lucas_Hsu_Resume.pdf" style="font-size: 0.6em; padding: 2px 6px; margin-left: 10px; background-color: var(--global-bg-color); color: var(--global-text-color); border: 1px solid var(--button-border-color); border-radius: 3px; text-decoration: none; display: inline-block;" target="_blank"><i class="fas fa-external-link-alt"></i> my resume</a>
+Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica.
+
+{% include phd-callout.html %}
 
 <div class="research-focus" markdown="0">
 <div class="research-focus__title">Research focus</div>
