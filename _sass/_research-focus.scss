@@ -17,7 +17,8 @@
    the dark scheme has no bright white blocks.
 
    Below 600px the animations and the sentence give way to three pairs of
-   icons, one per area (the owner's choices of 2026-12-05). */
+   icons, one per area, each name set one word to a line so the three
+   columns stay level (the owner's choices of 2026-12-05). */
 
 .research-focus {
   margin: 1.4em 0 0.5em;
@@ -159,27 +160,28 @@ html[data-theme="dark"] .research-focus__light {
   display: flex;
   align-items: center;
   gap: 5px;
-  height: 54px;
-  padding: 0 10px;
+  height: 48px;
+  padding: 0 9px;
   border: 1px solid var(--research-focus-area-line);
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--research-focus-area-fill);
   color: var(--research-focus-area-line);
 }
 
 .research-focus__glyph {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: currentColor;
 }
 
 .research-focus__joint {
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 700;
 }
 
 .research-focus__label {
-  font-size: 13.5px;
+  width: min-content;
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -208,4 +210,5 @@ html[data-theme="dark"] .research-focus__light {
   .research-focus__icons {
     display: grid;
   }
+
 }
