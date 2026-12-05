@@ -17,6 +17,12 @@
   background: rgba(153, 0, 0, 0.07);
   color: #990000;
   font-weight: 700;
+
+  /* phones: one weight lighter, with the smaller type there (the owner's
+     choice of 2026-12-05) */
+  @media (max-width: 37.49em) {
+    font-weight: 600;
+  }
 }
 
 html[data-theme="dark"] .phd-callout {
