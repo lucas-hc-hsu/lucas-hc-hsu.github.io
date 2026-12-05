@@ -17,13 +17,17 @@ Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica.
 <div class="research-focus" markdown="0">
 <div class="research-focus__title">Research focus</div>
 <div class="research-focus__animations">
-{% include paper-figure.html image="research-focus-conversation-poster.webp" video="research-focus-conversation.mp4" width="1080" height="804" alt="Conversational AI: conversations across humans, between humans and LLMs, and across LLMs" %}
-{% include paper-figure.html image="research-focus-retrieval-poster.webp" video="research-focus-retrieval.mp4" width="1080" height="804" alt="Information retrieval: a retriever finds the top-k passages in a corpus, and the LLM answers with citations" %}
-{% include paper-figure.html image="research-focus-text-and-images-poster.webp" video="research-focus-text-and-images.mp4" width="1080" height="804" alt="Multimodal LLMs: image patches and words in one token sequence, answered with text and an image" %}
+{% include research-focus-animation.html name="conversation" scheme="light" alt="Conversational AI: conversations across humans, between humans and LLMs, and across LLMs" %}
+{% include research-focus-animation.html name="conversation" scheme="dark" alt="Conversational AI: conversations across humans, between humans and LLMs, and across LLMs" %}
+{% include research-focus-animation.html name="retrieval" scheme="light" alt="Information retrieval: a retriever finds the top-k passages in a corpus, and the LLM answers with citations" %}
+{% include research-focus-animation.html name="retrieval" scheme="dark" alt="Information retrieval: a retriever finds the top-k passages in a corpus, and the LLM answers with citations" %}
+{% include research-focus-animation.html name="text-and-images" scheme="light" alt="Multimodal LLMs: image patches and words in one token sequence, answered with text and an image" %}
+{% include research-focus-animation.html name="text-and-images" scheme="dark" alt="Multimodal LLMs: image patches and words in one token sequence, answered with text and an image" %}
 </div>
 {% include research-focus-icons.html %}
 <p class="research-focus__sentence">I build language models that hold a conversation, answer from retrieved evidence, and understand text and images together.</p>
 </div>
+<script src="{{ '/assets/js/research-focus.js' | relative_url }}" defer></script>
 
 ## Recent Research
 

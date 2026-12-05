@@ -1,0 +1,14 @@
+{%- comment -%}
+  One animation of the homepage's research-focus card: the video, which shows its
+  finished frame (the poster) until a visitor plays it, and a thin progress bar under
+  it with a small play mark, as the cue that the diagram is an animation. Playback
+  is in assets/js/research-focus.js: the video downloads and plays only while the
+  pointer is over it (or after a tap, Enter or Space), and goes back to its finished
+  frame afterwards. Styles in _sass/_research-focus.scss.
+
+  Parameters: name (conversation, retrieval or text-and-images), scheme (light or
+  dark: the copy drawn on a white or a dark card; the site's colour scheme shows one),
+  alt. Emits no whitespace outside the element.
+{%- endcomment -%}
+{%- if include.scheme == "dark" -%}{%- assign suffix = "-dark" -%}{%- else -%}{%- assign suffix = "" -%}{%- endif -%}
+<div class="research-focus__tile research-focus__{{ include.scheme }}" tabindex="0" role="button" aria-pressed="false" aria-label="Play animation: {{ include.alt | escape }}"><video class="research-focus__video" muted loop playsinline preload="none" poster="/images/research-focus-{{ include.name }}{{ suffix }}-poster.webp" data-src="/images/research-focus-{{ include.name }}{{ suffix }}.mp4" width="1080" height="804" aria-hidden="true"></video><span class="research-focus__progress" aria-hidden="true"><span class="research-focus__progress-mark">&#9654;</span><span class="research-focus__progress-track"><span class="research-focus__progress-fill"></span></span></span></div>
