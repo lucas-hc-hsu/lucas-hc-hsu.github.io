@@ -1,61 +1,51 @@
 /* December (Christmas) theme: Santa's sleigh flying across the page background, behind the content.
-   Picked from candidate 16 (Gold Line Sleigh) of the December 2026 candidate
+   Picked from candidate 18 (Constellation Sleigh) of the December 2026 candidate
    gallery, which is kept locally and not committed; the class prefix was
-   renamed from xmas16- on the way in. */
+   renamed from xmas18- on the way in. */
 
-/* Candidate 16, Gold Line: E11 Santa sleigh flyover.
+/* Candidate 18, Constellation: E11 Santa sleigh flyover.
 
    From time to time Santa's sleigh, drawn by four reindeer with Rudolph in
-   the lead, flies across the page behind the content, engraved in gold line
-   like theme 13: the outline of the whole team is traced as one gold
-   hairline (an SVG filter dilates the silhouette by one unit and keeps only
-   the ring), with a faint gold tint inside, the sleigh's scrolls, Santa's
-   belt and coat trim, the reins and a trail of four-point stars in hairline.
-   Rudolph's nose is the one spot of red. Antique gold #9A7424 at 70% by day,
-   pale gold #E0C27A at 80% by night. */
+   the lead, crosses the page behind the content as a constellation: a star
+   at each joint of the team (the sleigh's scrolls, Santa's hat, a ring of
+   stars round his face and beard, the antler tips, the hooves), hairlines
+   between them, and the reins as a dotted line. The stars twinkle slowly
+   in three groups out of phase. Warm starlight at 70% by night; by day the
+   same chart in ink, like a star atlas (55%). Rudolph's nose is the one red
+   star. */
 
-.christmas-gold-line-sleigh-sky {
-  --christmas-gold-line-sleigh-peak : 0.7;
-  --christmas-gold-line-sleigh-gold : #9A7424;
-  --christmas-gold-line-sleigh-tint : rgba(154, 116, 36, 0.1);
+.christmas-constellation-sleigh-sky {
+  --christmas-constellation-sleigh-peak : 0.55;
+  --christmas-constellation-sleigh-star : #2E3B57;
+  --christmas-constellation-sleigh-line : rgba(46, 59, 87, 0.45);
 }
-html[data-theme="dark"] .christmas-gold-line-sleigh-sky {
-  --christmas-gold-line-sleigh-peak : 0.8;
-  --christmas-gold-line-sleigh-gold : #E0C27A;
-  --christmas-gold-line-sleigh-tint : rgba(224, 194, 122, 0.1);
+html[data-theme="dark"] .christmas-constellation-sleigh-sky {
+  --christmas-constellation-sleigh-peak : 0.7;
+  --christmas-constellation-sleigh-star : #F6EDD3;
+  --christmas-constellation-sleigh-line : rgba(220, 229, 242, 0.38);
 }
 
-/* the filtered group only lends its shape: any opaque fill will do */
-.christmas-gold-line-sleigh-solid * { fill: #000; }
-.christmas-gold-line-sleigh-solid .christmas-gold-line-sleigh-leg,
-.christmas-gold-line-sleigh-solid .christmas-gold-line-sleigh-antler,
-.christmas-gold-line-sleigh-solid .christmas-gold-line-sleigh-runner {
+.christmas-constellation-sleigh-cline {
   fill: none;
-  stroke: #000;
+  stroke: var(--christmas-constellation-sleigh-line);
+  stroke-width: 0.45;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.christmas-gold-line-sleigh-solid .christmas-gold-line-sleigh-leg    { stroke-width: 2.2; }
-.christmas-gold-line-sleigh-solid .christmas-gold-line-sleigh-antler { stroke-width: 1.15; }
-.christmas-gold-line-sleigh-solid .christmas-gold-line-sleigh-runner { stroke-width: 1.9; }
-.christmas-gold-line-sleigh-solid .christmas-gold-line-sleigh-nose-glow { display: none; }
-.christmas-gold-line-sleigh-art .christmas-gold-line-sleigh-outline-ink  { flood-color: var(--christmas-gold-line-sleigh-gold); }
-.christmas-gold-line-sleigh-art .christmas-gold-line-sleigh-outline-tint { flood-color: var(--christmas-gold-line-sleigh-tint); }
-.christmas-gold-line-sleigh-detail {
-  fill: none;
-  stroke: var(--christmas-gold-line-sleigh-gold);
-  stroke-width: 0.6;
-  stroke-linecap: round;
-  opacity: 0.85;
+.christmas-constellation-sleigh-cstar { fill: var(--christmas-constellation-sleigh-star); }
+.christmas-constellation-sleigh-rein {
+  stroke: var(--christmas-constellation-sleigh-line);
+  stroke-width: 0.9;
+  stroke-dasharray: 0 2.6;
 }
-.christmas-gold-line-sleigh-nose-red { fill: #D9483E; }
-.christmas-gold-line-sleigh-rein { stroke: var(--christmas-gold-line-sleigh-gold); stroke-width: 0.55; }
-.christmas-gold-line-sleigh-spark {
-  fill: var(--christmas-gold-line-sleigh-tint);
-  stroke: var(--christmas-gold-line-sleigh-gold);
-  stroke-width: 0.55;
-  stroke-linejoin: round;
-}
+.christmas-constellation-sleigh-nose { fill: #E5483D; }
+.christmas-constellation-sleigh-nose-glow { opacity: 0.45; }
+html[data-theme="dark"] .christmas-constellation-sleigh-nose-glow { opacity: 1; }
+.christmas-constellation-sleigh-spark { fill: var(--christmas-constellation-sleigh-star); }
+/* the stars of the team twinkle in three groups out of phase, never faster than 2 s */
+.christmas-constellation-sleigh-tw { animation: christmas-constellation-sleigh-spark 2.6s ease-in-out infinite alternate; }
+.christmas-constellation-sleigh-tw--2 { animation-duration: 3.2s; animation-delay: -1.3s; }
+.christmas-constellation-sleigh-tw--3 { animation-duration: 3.8s; animation-delay: -2.5s; }
 
 /* ---------------------------------------------------------------- flights
    The sky layer is fixed to the window at z-index -1: above the page
@@ -74,16 +64,16 @@ html[data-theme="dark"] .christmas-gold-line-sleigh-sky {
    Only transform and opacity animate. Below 700px wide the team is 150px
    long and the paths are flatter. Reduced motion: the layer is hidden. */
 
-.christmas-gold-line-sleigh-sky {
+.christmas-constellation-sleigh-sky {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
 }
-.christmas-gold-line-sleigh-sky * { pointer-events: none; }
+.christmas-constellation-sleigh-sky * { pointer-events: none; }
 
-.christmas-gold-line-sleigh-flight {
+.christmas-constellation-sleigh-flight {
   position: absolute;
   left: 0;
   top: 0;
@@ -92,60 +82,60 @@ html[data-theme="dark"] .christmas-gold-line-sleigh-sky {
   opacity: 0;
   will-change: transform, opacity;
 
-  --christmas-gold-line-sleigh-x0   : -120%;
-  --christmas-gold-line-sleigh-x1   : 100vw;
-  --christmas-gold-line-sleigh-y0   : 58vh;
-  --christmas-gold-line-sleigh-y1   : 20vh;
-  --christmas-gold-line-sleigh-rot  : -7deg;
-  --christmas-gold-line-sleigh-flip : 1;
-  --christmas-gold-line-sleigh-s    : 1;
-  --christmas-gold-line-sleigh-o    : 1;
-  animation: christmas-gold-line-sleigh-fly 160s linear 3s infinite both;
+  --christmas-constellation-sleigh-x0   : -120%;
+  --christmas-constellation-sleigh-x1   : 100vw;
+  --christmas-constellation-sleigh-y0   : 58vh;
+  --christmas-constellation-sleigh-y1   : 20vh;
+  --christmas-constellation-sleigh-rot  : -7deg;
+  --christmas-constellation-sleigh-flip : 1;
+  --christmas-constellation-sleigh-s    : 1;
+  --christmas-constellation-sleigh-o    : 1;
+  animation: christmas-constellation-sleigh-fly 160s linear 3s infinite both;
 }
-.christmas-gold-line-sleigh-flight--2 {
-  --christmas-gold-line-sleigh-x0: 100vw;  --christmas-gold-line-sleigh-x1: -120%;  --christmas-gold-line-sleigh-y0: 15vh;  --christmas-gold-line-sleigh-y1: 24vh;
-  --christmas-gold-line-sleigh-rot: -3deg; --christmas-gold-line-sleigh-flip: -1;   --christmas-gold-line-sleigh-s: 0.62;  --christmas-gold-line-sleigh-o: 0.75;
+.christmas-constellation-sleigh-flight--2 {
+  --christmas-constellation-sleigh-x0: 100vw;  --christmas-constellation-sleigh-x1: -120%;  --christmas-constellation-sleigh-y0: 15vh;  --christmas-constellation-sleigh-y1: 24vh;
+  --christmas-constellation-sleigh-rot: -3deg; --christmas-constellation-sleigh-flip: -1;   --christmas-constellation-sleigh-s: 0.62;  --christmas-constellation-sleigh-o: 0.75;
   animation-delay: 43s;
 }
-.christmas-gold-line-sleigh-flight--3 {
-  --christmas-gold-line-sleigh-y0: 14vh;   --christmas-gold-line-sleigh-y1: 60vh;   --christmas-gold-line-sleigh-rot: 9deg;  --christmas-gold-line-sleigh-s: 0.85;
+.christmas-constellation-sleigh-flight--3 {
+  --christmas-constellation-sleigh-y0: 14vh;   --christmas-constellation-sleigh-y1: 60vh;   --christmas-constellation-sleigh-rot: 9deg;  --christmas-constellation-sleigh-s: 0.85;
   animation-delay: 83s;
 }
-.christmas-gold-line-sleigh-flight--4 {
-  --christmas-gold-line-sleigh-x0: 100vw;  --christmas-gold-line-sleigh-x1: -120%;  --christmas-gold-line-sleigh-y0: 74vh;  --christmas-gold-line-sleigh-y1: 28vh;
-  --christmas-gold-line-sleigh-rot: 8deg;  --christmas-gold-line-sleigh-flip: -1;
+.christmas-constellation-sleigh-flight--4 {
+  --christmas-constellation-sleigh-x0: 100vw;  --christmas-constellation-sleigh-x1: -120%;  --christmas-constellation-sleigh-y0: 74vh;  --christmas-constellation-sleigh-y1: 28vh;
+  --christmas-constellation-sleigh-rot: 8deg;  --christmas-constellation-sleigh-flip: -1;
   animation-delay: 123s;
 }
 
-@keyframes christmas-gold-line-sleigh-fly {
+@keyframes christmas-constellation-sleigh-fly {
   0%   { opacity: 0;
-         transform: translate(var(--christmas-gold-line-sleigh-x0), var(--christmas-gold-line-sleigh-y0)) rotate(var(--christmas-gold-line-sleigh-rot)) scale(calc(var(--christmas-gold-line-sleigh-flip) * var(--christmas-gold-line-sleigh-s)), var(--christmas-gold-line-sleigh-s)); }
-  0.6% { opacity: calc(var(--christmas-gold-line-sleigh-peak) * var(--christmas-gold-line-sleigh-o)); }
-  9.4% { opacity: calc(var(--christmas-gold-line-sleigh-peak) * var(--christmas-gold-line-sleigh-o)); }
+         transform: translate(var(--christmas-constellation-sleigh-x0), var(--christmas-constellation-sleigh-y0)) rotate(var(--christmas-constellation-sleigh-rot)) scale(calc(var(--christmas-constellation-sleigh-flip) * var(--christmas-constellation-sleigh-s)), var(--christmas-constellation-sleigh-s)); }
+  0.6% { opacity: calc(var(--christmas-constellation-sleigh-peak) * var(--christmas-constellation-sleigh-o)); }
+  9.4% { opacity: calc(var(--christmas-constellation-sleigh-peak) * var(--christmas-constellation-sleigh-o)); }
   10%  { opacity: 0;
-         transform: translate(var(--christmas-gold-line-sleigh-x1), var(--christmas-gold-line-sleigh-y1)) rotate(var(--christmas-gold-line-sleigh-rot)) scale(calc(var(--christmas-gold-line-sleigh-flip) * var(--christmas-gold-line-sleigh-s)), var(--christmas-gold-line-sleigh-s)); }
+         transform: translate(var(--christmas-constellation-sleigh-x1), var(--christmas-constellation-sleigh-y1)) rotate(var(--christmas-constellation-sleigh-rot)) scale(calc(var(--christmas-constellation-sleigh-flip) * var(--christmas-constellation-sleigh-s)), var(--christmas-constellation-sleigh-s)); }
   100% { opacity: 0;
-         transform: translate(var(--christmas-gold-line-sleigh-x1), var(--christmas-gold-line-sleigh-y1)) rotate(var(--christmas-gold-line-sleigh-rot)) scale(calc(var(--christmas-gold-line-sleigh-flip) * var(--christmas-gold-line-sleigh-s)), var(--christmas-gold-line-sleigh-s)); }
+         transform: translate(var(--christmas-constellation-sleigh-x1), var(--christmas-constellation-sleigh-y1)) rotate(var(--christmas-constellation-sleigh-rot)) scale(calc(var(--christmas-constellation-sleigh-flip) * var(--christmas-constellation-sleigh-s)), var(--christmas-constellation-sleigh-s)); }
 }
 
-.christmas-gold-line-sleigh-bob {
+.christmas-constellation-sleigh-bob {
   position: relative;
   display: block;
-  animation: christmas-gold-line-sleigh-bob 2.6s ease-in-out infinite alternate;
+  animation: christmas-constellation-sleigh-bob 2.6s ease-in-out infinite alternate;
 }
-@keyframes christmas-gold-line-sleigh-bob {
+@keyframes christmas-constellation-sleigh-bob {
   from { transform: translateY(-4px); }
   to   { transform: translateY(4px); }
 }
 
-.christmas-gold-line-sleigh-art {
+.christmas-constellation-sleigh-art {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 1;
   overflow: visible;
 }
-.christmas-gold-line-sleigh-trail {
+.christmas-constellation-sleigh-trail {
   position: absolute;
   right: 97%;
   top: 44%;
@@ -154,29 +144,29 @@ html[data-theme="dark"] .christmas-gold-line-sleigh-sky {
   aspect-ratio: 3 / 1;
   overflow: visible;
 }
-.christmas-gold-line-sleigh-spark { animation: christmas-gold-line-sleigh-spark 2.4s ease-in-out infinite alternate; }
-.christmas-gold-line-sleigh-spark--2 { animation-duration: 3s;   animation-delay: -1.1s; }
-.christmas-gold-line-sleigh-spark--3 { animation-duration: 3.4s; animation-delay: -2.3s; }
-@keyframes christmas-gold-line-sleigh-spark {
+.christmas-constellation-sleigh-spark { animation: christmas-constellation-sleigh-spark 2.4s ease-in-out infinite alternate; }
+.christmas-constellation-sleigh-spark--2 { animation-duration: 3s;   animation-delay: -1.1s; }
+.christmas-constellation-sleigh-spark--3 { animation-duration: 3.4s; animation-delay: -2.3s; }
+@keyframes christmas-constellation-sleigh-spark {
   from { opacity: 0.25; }
   to   { opacity: 1; }
 }
 
 /* the reins and the traces between the reindeer */
-.christmas-gold-line-sleigh-rein {
+.christmas-constellation-sleigh-rein {
   fill: none;
   stroke-width: 0.7;
   stroke-linecap: round;
 }
 
 @media (max-width: 700px) {
-  .christmas-gold-line-sleigh-flight { width: 150px; --christmas-gold-line-sleigh-y0: 40vh; --christmas-gold-line-sleigh-y1: 24vh; --christmas-gold-line-sleigh-rot: -5deg; }
-  .christmas-gold-line-sleigh-flight--2 { --christmas-gold-line-sleigh-y0: 12vh; --christmas-gold-line-sleigh-y1: 16vh; --christmas-gold-line-sleigh-rot: -2deg; }
-  .christmas-gold-line-sleigh-flight--3 { --christmas-gold-line-sleigh-y0: 18vh; --christmas-gold-line-sleigh-y1: 38vh; --christmas-gold-line-sleigh-rot: 6deg; }
-  .christmas-gold-line-sleigh-flight--4 { --christmas-gold-line-sleigh-y0: 56vh; --christmas-gold-line-sleigh-y1: 38vh; --christmas-gold-line-sleigh-rot: 5deg; }
+  .christmas-constellation-sleigh-flight { width: 150px; --christmas-constellation-sleigh-y0: 40vh; --christmas-constellation-sleigh-y1: 24vh; --christmas-constellation-sleigh-rot: -5deg; }
+  .christmas-constellation-sleigh-flight--2 { --christmas-constellation-sleigh-y0: 12vh; --christmas-constellation-sleigh-y1: 16vh; --christmas-constellation-sleigh-rot: -2deg; }
+  .christmas-constellation-sleigh-flight--3 { --christmas-constellation-sleigh-y0: 18vh; --christmas-constellation-sleigh-y1: 38vh; --christmas-constellation-sleigh-rot: 6deg; }
+  .christmas-constellation-sleigh-flight--4 { --christmas-constellation-sleigh-y0: 56vh; --christmas-constellation-sleigh-y1: 38vh; --christmas-constellation-sleigh-rot: 5deg; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .christmas-gold-line-sleigh-sky { display: none; }
-  .christmas-gold-line-sleigh-sky * { animation: none !important; }
+  .christmas-constellation-sleigh-sky { display: none; }
+  .christmas-constellation-sleigh-sky * { animation: none !important; }
 }
