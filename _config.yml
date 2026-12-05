@@ -27,16 +27,17 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 #                  strip before the menu, on the default palette.
 #   christmas   -> December: a night-blue palette (snow-white in light), a fir
 #                  hung with fairy lights and presents beside the name, a
-#                  knitted reindeer in the strip before the menu, evergreen
-#                  borders hung with fairy lights, a starlit background,
-#                  snowflakes falling in the side margins, a Nordic sweater
-#                  yoke of leaping reindeer, red and gold trees and a red
-#                  diamond chain around the profile photo (near-black at night,
-#                  pale grey-blue by day), a brick fireplace as the toggle icon
-#                  (a low fire by day, a tall one at night), gold-line accents,
-#                  and Santa's sleigh drawn as a constellation flying across
-#                  the page background now and then; dark as the default scheme
-#                  if default_theme is blank.
+#                  knitted reindeer gazing up at a gold star in the strip
+#                  before the menu (two, back to back, on wide screens),
+#                  evergreen borders hung with fairy lights, a starlit
+#                  background, snowflakes falling in the side margins, a Nordic
+#                  sweater yoke of leaping reindeer, red and gold trees and a
+#                  red diamond chain around the profile photo (near-black at
+#                  night, pale grey-blue by day), a brick fireplace as the
+#                  toggle icon (a low fire by day, a tall one at night),
+#                  gold-line accents, and Santa's sleigh drawn as a
+#                  constellation flying across the page background now and
+#                  then; dark as the default scheme if default_theme is blank.
 #   christmas-2024 -> the 2024 Christmas look: Christmas palette, candy-cane
 #                  borders, snowfall, Santa sleighs and the wreath, kept for
 #                  reference in its older layout.
