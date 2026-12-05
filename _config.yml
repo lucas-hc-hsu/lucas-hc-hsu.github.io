@@ -30,9 +30,10 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 #                  strip before the menu, evergreen borders hung with fairy
 #                  lights, a starlit background, snowflakes falling in the side
 #                  margins, a snowy fir wreath around the profile photo, a
-#                  gold-line toggle icon and accents, and Santa's gold-line
-#                  sleigh flying across the page background now and then; dark
-#                  as the default scheme if default_theme is blank.
+#                  gold-line toggle icon and accents, and Santa's sleigh drawn
+#                  as a constellation flying across the page background now
+#                  and then; dark as the default scheme if default_theme is
+#                  blank.
 #   christmas-2024 -> the 2024 Christmas look: Christmas palette, candy-cane
 #                  borders, snowfall, Santa sleighs and the wreath, kept for
 #                  reference in its older layout.
