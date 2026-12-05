@@ -50,6 +50,12 @@
   margin-top: 0;
   line-height: 1;
 
+  /* phones: one weight lighter, with the smaller type there (the owner's
+     choice of 2026-12-05) */
+  @media (max-width: 37.49em) {
+    font-weight: 600;
+  }
+
   & + .page__meta {
     margin-top: -0.5em;
   }
@@ -65,6 +71,11 @@
   h2 {
     padding-bottom: 0.5em;
     border-bottom: 1px solid var(--global-border-color);
+
+    /* phones: one weight lighter, as the page title */
+    @media (max-width: 37.49em) {
+      font-weight: 600;
+    }
   }
 
   p, li, dl {
