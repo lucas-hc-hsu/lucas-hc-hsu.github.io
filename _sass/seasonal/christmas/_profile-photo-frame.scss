@@ -1,21 +1,17 @@
 /* December (Christmas) theme: Wreath around the profile photo.
-   Picked from candidate 27 (Gold-Thread Sweater Wreath) of the December 2026 candidate
+   Picked from candidate 50 (Ink Reindeer Bands, Pale by Day) of the December 2026 candidate
    gallery, which is kept locally and not committed; the class prefix was
-   renamed from xmas27- on the way in. */
+   renamed from xmas50- on the way in. */
 
-/* Candidate 27, Gold-Thread Sweater Wreath: profile photo frame (E07).
+/* Candidate 50, Ink Reindeer Bands, Pale by Day: profile photo frame (E07).
 
-   Candidate 27 embroiders the sweater in gold thread: a wool ring a step lighter (dark
-   mode) or darker (light mode) than the page, with a faint knitted texture, and on it
-   only fine gold lines (borders, rib ticks, a diamond lattice made of two crossing
-   zigzags with gold dots, twelve snowflakes alternating with twelve eight-point stars),
-   plus a small dusty-rose bow edged in gold at half past ten. It speaks the same
-   language as the site's gold-line accents.
+   Candidate 50 is candidate 49 with light mode reversed: pale grey-blue wool with ink
+   reindeer, red and gold trees and the red diamond chain, close to the white page. Dark
+   mode is the same near-black as 49.
 
-   Colours stay close to the page: slate and navy blues a little lighter than the
-   night-blue ground in dark mode, pale grey-blues a little darker than the snow-white
-   ground in light mode, with small greyed reds and greens as accents. Medium width: the
-   ring runs from 0.84 to 1.08 of the photo's radius (about 23px at 1440).
+   Medium width, as in the other sweater wreaths: the ring runs from 0.84 to 1.08 of the
+   photo's radius (about 23px at 1440). Figures stand upright at both 12 and 6 o'clock:
+   in the bottom half each is turned round, head towards the photo.
 
    Geometry, as in the other wreath candidates: the overlay is the photo's own box (97% of
    the column, at most 194px from 925px up; the full 72px cell below), centred on the <img>
@@ -26,7 +22,7 @@
   position: relative;
 }
 
-.christmas-gold-thread-sweater-wreath {
+.christmas-ink-reindeer-bands-wreath {
   display: block;
   position: absolute;
   left: 0;
@@ -36,28 +32,32 @@
   transform: translateY(-50%);
   pointer-events: none;
 
-  --christmas-gold-thread-sweater-wool      : #D8E0EA;
-  --christmas-gold-thread-sweater-wool-edge : #C5D0DD;
-  --christmas-gold-thread-sweater-knit      : rgba(40, 60, 95, 0.07);
-  --christmas-gold-thread-sweater-gold      : #A6854A;
-  --christmas-gold-thread-sweater-bow       : #BC7882;
+  --christmas-ink-reindeer-bands-wool       : #DDE3EB;
+  --christmas-ink-reindeer-bands-knit       : rgba(30, 48, 80, 0.07);
+  --christmas-ink-reindeer-bands-rib-ground : #C8D0DC;
+  --christmas-ink-reindeer-bands-rib        : #E8ECF2;
+  --christmas-ink-reindeer-bands-red        : #B24A55;
+  --christmas-ink-reindeer-bands-white      : #283246;
+  --christmas-ink-reindeer-bands-gold       : #A6864A;
 }
-html[data-theme="dark"] .christmas-gold-thread-sweater-wreath {
-  --christmas-gold-thread-sweater-wool      : #243249;
-  --christmas-gold-thread-sweater-wool-edge : #2E3E58;
-  --christmas-gold-thread-sweater-knit      : rgba(255, 255, 255, 0.05);
-  --christmas-gold-thread-sweater-gold      : #C2A66C;
-  --christmas-gold-thread-sweater-bow       : #8F4A56;
+html[data-theme="dark"] .christmas-ink-reindeer-bands-wreath {
+  --christmas-ink-reindeer-bands-wool       : #10151E;
+  --christmas-ink-reindeer-bands-knit       : rgba(255, 255, 255, 0.05);
+  --christmas-ink-reindeer-bands-rib-ground : #0B0F16;
+  --christmas-ink-reindeer-bands-rib        : #222A38;
+  --christmas-ink-reindeer-bands-red        : #A43D4A;
+  --christmas-ink-reindeer-bands-white      : #E8E2D6;
+  --christmas-ink-reindeer-bands-gold       : #CDA95E;
 }
 
 @media (min-width: 57.8125em) {
-  .christmas-gold-thread-sweater-wreath {
+  .christmas-ink-reindeer-bands-wreath {
     width: 97%;
     max-width: 194px;
   }
 }
 
-.christmas-gold-thread-sweater-wreath-art {
+.christmas-ink-reindeer-bands-wreath-art {
   display: block;
   position: absolute;
   left: -10%;
@@ -66,31 +66,39 @@ html[data-theme="dark"] .christmas-gold-thread-sweater-wreath {
   height: 120%;
   overflow: visible;
 }
-.christmas-gold-thread-sweater-wreath * { pointer-events: none; }
+.christmas-ink-reindeer-bands-wreath * { pointer-events: none; }
 
-/* the wool: a band a step lighter (dark mode) or darker (light mode) than the page, with a
-   faint knitted texture, slightly lighter edges and a soft shadow under it */
-.christmas-gold-thread-sweater-wool      { fill: none; stroke: var(--christmas-gold-thread-sweater-wool); stroke-width: 24; }
-.christmas-gold-thread-sweater-wool-edge { fill: none; stroke: var(--christmas-gold-thread-sweater-wool-edge); stroke-width: 1; }
-.christmas-gold-thread-sweater-knit      { fill: none; stroke: var(--christmas-gold-thread-sweater-knit); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
-
-/* gold thread: two borders, rib ticks, a diamond lattice with dots, and twelve snowflakes
-   alternating with twelve eight-point stars, all as fine lines */
-.christmas-gold-thread-sweater-gold     { fill: none; stroke: var(--christmas-gold-thread-sweater-gold); stroke-linecap: round; stroke-linejoin: round; }
-.christmas-gold-thread-sweater-gold-dot { fill: var(--christmas-gold-thread-sweater-gold); }
-.christmas-gold-thread-sweater-hair     { stroke-width: 0.42; }
-
-/* a small bow at half past ten, edged in gold */
-.christmas-gold-thread-sweater-ribbon { fill: var(--christmas-gold-thread-sweater-bow); stroke: var(--christmas-gold-thread-sweater-gold); stroke-width: 0.5; stroke-linejoin: round; }
-
-/* the 72px photo: only the borders, snowflakes, stars and bow, drawn thicker */
-.christmas-gold-thread-sweater-fine   { display: none; }
-.christmas-gold-thread-sweater-border { stroke-width: 2; }
-.christmas-gold-thread-sweater-flake  { stroke-width: 1.9; }
-.christmas-gold-thread-sweater-star   { stroke-width: 1.6; }
+/* the 72px photo: fine detail off */
+.christmas-ink-reindeer-bands-fine { display: none; }
 @media (min-width: 57.8125em) {
-  .christmas-gold-thread-sweater-fine   { display: inline; }
-  .christmas-gold-thread-sweater-border { stroke-width: 0.75; }
-  .christmas-gold-thread-sweater-flake  { stroke-width: 0.7; }
-  .christmas-gold-thread-sweater-star   { stroke-width: 0.55; }
+  .christmas-ink-reindeer-bands-fine { display: inline; }
+}
+
+/* the ribbed neckline and the wool, with a faint knitted V texture */
+.christmas-ink-reindeer-bands-rib-ground { fill: none; stroke: var(--christmas-ink-reindeer-bands-rib-ground); stroke-width: 2.6; }
+.christmas-ink-reindeer-bands-rib        { fill: none; stroke: var(--christmas-ink-reindeer-bands-rib); stroke-width: 0.8; stroke-linecap: round; }
+.christmas-ink-reindeer-bands-wool       { fill: none; stroke: var(--christmas-ink-reindeer-bands-wool); stroke-width: 21.4; }
+.christmas-ink-reindeer-bands-knit       { fill: none; stroke: var(--christmas-ink-reindeer-bands-knit); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the bands: a row of dots, gold waves, the motifs, a red diamond chain on a gold line */
+.christmas-ink-reindeer-bands-dot-red   { fill: var(--christmas-ink-reindeer-bands-red); }
+.christmas-ink-reindeer-bands-dot-white { fill: var(--christmas-ink-reindeer-bands-white); }
+.christmas-ink-reindeer-bands-dot-gold  { fill: var(--christmas-ink-reindeer-bands-gold); }
+.christmas-ink-reindeer-bands-wave      { fill: none; stroke: var(--christmas-ink-reindeer-bands-gold); stroke-width: 0.62; stroke-linejoin: round; }
+.christmas-ink-reindeer-bands-chain-line { fill: none; stroke: var(--christmas-ink-reindeer-bands-gold); stroke-width: 0.5; }
+.christmas-ink-reindeer-bands-red-line  { fill: var(--christmas-ink-reindeer-bands-wool); stroke: var(--christmas-ink-reindeer-bands-red); stroke-width: 0.85; stroke-linejoin: round; }
+.christmas-ink-reindeer-bands-red-fill   { fill: var(--christmas-ink-reindeer-bands-red); }
+.christmas-ink-reindeer-bands-gold-fill  { fill: var(--christmas-ink-reindeer-bands-gold); }
+.christmas-ink-reindeer-bands-white-fill { fill: var(--christmas-ink-reindeer-bands-white); }
+.christmas-ink-reindeer-bands-antler     { fill: none; stroke: var(--christmas-ink-reindeer-bands-white); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
+.christmas-ink-reindeer-bands-cut        { fill: none; stroke: var(--christmas-ink-reindeer-bands-wool); stroke-width: 0.42; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the 72px photo: the wool, a red and a gold line, twelve dots */
+.christmas-ink-reindeer-bands-mini-wool { fill: none; stroke: var(--christmas-ink-reindeer-bands-wool); stroke-width: 23.6; }
+.christmas-ink-reindeer-bands-mini-red  { fill: none; stroke: var(--christmas-ink-reindeer-bands-red); stroke-width: 2.6; }
+.christmas-ink-reindeer-bands-mini-gold { fill: none; stroke: var(--christmas-ink-reindeer-bands-gold); stroke-width: 1.6; }
+.christmas-ink-reindeer-bands-mini-dot  { fill: var(--christmas-ink-reindeer-bands-white); }
+.christmas-ink-reindeer-bands-mini { display: inline; }
+@media (min-width: 57.8125em) {
+  .christmas-ink-reindeer-bands-mini { display: none; }
 }
