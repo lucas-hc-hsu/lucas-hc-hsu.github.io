@@ -1,84 +1,64 @@
 /* December (Christmas) theme: Wreath around the profile photo.
-   Picked from candidate 1 (Silent Night) of the December 2026 candidate
+   Picked from candidate 27 (Gold-Thread Sweater Wreath) of the December 2026 candidate
    gallery, which is kept locally and not committed; the class prefix was
-   renamed from xmas1- on the way in. */
+   renamed from xmas27- on the way in. */
 
-/* Candidate 1, Silent Night: profile photo frame, a frosted fir wreath.
+/* Candidate 27, Gold-Thread Sweater Wreath: profile photo frame (E07).
 
-   A complete ring of fir sprigs around the photo, all running clockwise:
-   three layers of drawn needles in muted blue-greens (a deep back layer, a mid
-   layer and a short frosted front layer) over a soft dark body ring. Snow
-   lies where it would settle, on the outer edge along the top and on the inner
-   edge along the bottom: white-dusted needle tips and small soft clumps. Five
-   clusters of white snowberries, two tiny pine cones with snowy caps on the
-   sides and one small silver star at the bottom are the only ornaments. No
-   red, no ribbon.
+   Candidate 27 embroiders the sweater in gold thread: a wool ring a step lighter (dark
+   mode) or darker (light mode) than the page, with a faint knitted texture, and on it
+   only fine gold lines (borders, rib ticks, a diamond lattice made of two crossing
+   zigzags with gold dots, twelve snowflakes alternating with twelve eight-point stars),
+   plus a small dusty-rose bow edged in gold at half past ten. It speaks the same
+   language as the site's gold-line accents.
 
-   Geometry: the overlay is the <img> box itself (97% of the column, at most
-   194px; the photo sits at the avatar's top left), and the art is drawn in a
-   0 to 100 square over it. The needles run from 0.89 to 1.12 of the photo's
-   radius, the star and the snow reach 1.14, so the wreath reaches at most 7%
-   of the diameter beyond the photo's edge (13px at 1440) and its inner edge
-   stays at 0.89 of the radius, far outside the face. The needle layers are
-   one 60 degree sector each, repeated six times with <use>, which keeps the
-   markup near 13 KB.
+   Colours stay close to the page: slate and navy blues a little lighter than the
+   night-blue ground in dark mode, pale grey-blues a little darker than the snow-white
+   ground in light mode, with small greyed reds and greens as accents. Medium width: the
+   ring runs from 0.84 to 1.08 of the photo's radius (about 23px at 1440).
 
-   Both schemes: the greens are mid-dark with lighter frosted tips, so the ring
-   reads against the snow-white page and the night page alike; snow and
-   berries are near white with a faint blue-grey edge in light. Motion: one
-   glint on the star fades up and down over 6 s. At the 72px phone size a
-   simplified wreath of 28 larger sprig silhouettes, six snow dabs and one
-   berry cluster is drawn instead, within 5px of the photo. */
+   Geometry, as in the other wreath candidates: the overlay is the photo's own box (97% of
+   the column, at most 194px from 925px up; the full 72px cell below), centred on the <img>
+   with top: 50% / translateY(-50%). The SVG is 120% of that box; in its units the photo's
+   radius is 100. Static: nothing moves, so reduced motion needs nothing. */
 
 .author__avatar {
   position: relative;
 }
 
-.christmas-silent-night-frame {
+.christmas-gold-thread-sweater-wreath {
   display: block;
   position: absolute;
   left: 0;
-  top: 0;
+  top: 50%;
   width: 100%;
   aspect-ratio: 1 / 1;
+  transform: translateY(-50%);
   pointer-events: none;
 
-  --christmas-silent-night-wreath-body   : #33504F;
-  --christmas-silent-night-wreath-back   : #3A5A58;
-  --christmas-silent-night-wreath-mid    : #557C78;
-  --christmas-silent-night-wreath-front  : #8DB0AB;
-  --christmas-silent-night-wreath-snow   : #FFFFFF;
-  --christmas-silent-night-wreath-snow-edge: rgba(120, 145, 172, 0.55);
-  --christmas-silent-night-wreath-berry  : #FBFCFE;
-  --christmas-silent-night-wreath-berry-edge: #8FA2B6;
-  --christmas-silent-night-wreath-cone   : #7A6555;
-  --christmas-silent-night-wreath-cone-scale: #4F4037;
-  --christmas-silent-night-wreath-star   : #D7DFE8;
-  --christmas-silent-night-wreath-star-edge: #7D8EA2;
+  --christmas-gold-thread-sweater-wool      : #D8E0EA;
+  --christmas-gold-thread-sweater-wool-edge : #C5D0DD;
+  --christmas-gold-thread-sweater-knit      : rgba(40, 60, 95, 0.07);
+  --christmas-gold-thread-sweater-gold      : #A6854A;
+  --christmas-gold-thread-sweater-bow       : #BC7882;
 }
-html[data-theme="dark"] .christmas-silent-night-frame {
-  --christmas-silent-night-wreath-body   : #2C4645;
-  --christmas-silent-night-wreath-back   : #3B5C5A;
-  --christmas-silent-night-wreath-mid    : #5A847F;
-  --christmas-silent-night-wreath-front  : #96B8B3;
-  --christmas-silent-night-wreath-snow   : #E8F0F8;
-  --christmas-silent-night-wreath-snow-edge: transparent;
-  --christmas-silent-night-wreath-berry  : #F3F7FB;
-  --christmas-silent-night-wreath-berry-edge: transparent;
-  --christmas-silent-night-wreath-cone   : #8A7362;
-  --christmas-silent-night-wreath-cone-scale: #5A493E;
-  --christmas-silent-night-wreath-star   : #E6ECF3;
-  --christmas-silent-night-wreath-star-edge: #9FB2C7;
+html[data-theme="dark"] .christmas-gold-thread-sweater-wreath {
+  --christmas-gold-thread-sweater-wool      : #243249;
+  --christmas-gold-thread-sweater-wool-edge : #2E3E58;
+  --christmas-gold-thread-sweater-knit      : rgba(255, 255, 255, 0.05);
+  --christmas-gold-thread-sweater-gold      : #C2A66C;
+  --christmas-gold-thread-sweater-bow       : #8F4A56;
 }
 
 @media (min-width: 57.8125em) {
-  .christmas-silent-night-frame {
+  .christmas-gold-thread-sweater-wreath {
     width: 97%;
     max-width: 194px;
   }
 }
 
-.christmas-silent-night-frame-art {
+.christmas-gold-thread-sweater-wreath-art {
+  display: block;
   position: absolute;
   left: -10%;
   top: -10%;
@@ -86,85 +66,31 @@ html[data-theme="dark"] .christmas-silent-night-frame {
   height: 120%;
   overflow: visible;
 }
+.christmas-gold-thread-sweater-wreath * { pointer-events: none; }
 
-.christmas-silent-night-wreath-body {
-  fill: none;
-  stroke: var(--christmas-silent-night-wreath-body);
-  stroke-width: 6.4;
-}
-.christmas-silent-night-wreath-back,
-.christmas-silent-night-wreath-mid,
-.christmas-silent-night-wreath-front {
-  fill: none;
-  stroke-width: 0.62;
-  stroke-linecap: round;
-}
-.christmas-silent-night-wreath-back  { stroke: var(--christmas-silent-night-wreath-back); }
-.christmas-silent-night-wreath-mid   { stroke: var(--christmas-silent-night-wreath-mid); }
-.christmas-silent-night-wreath-front { stroke: var(--christmas-silent-night-wreath-front); stroke-width: 0.55; }
+/* the wool: a band a step lighter (dark mode) or darker (light mode) than the page, with a
+   faint knitted texture, slightly lighter edges and a soft shadow under it */
+.christmas-gold-thread-sweater-wool      { fill: none; stroke: var(--christmas-gold-thread-sweater-wool); stroke-width: 24; }
+.christmas-gold-thread-sweater-wool-edge { fill: none; stroke: var(--christmas-gold-thread-sweater-wool-edge); stroke-width: 1; }
+.christmas-gold-thread-sweater-knit      { fill: none; stroke: var(--christmas-gold-thread-sweater-knit); stroke-width: 0.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.christmas-silent-night-wreath-frost {
-  fill: none;
-  stroke: var(--christmas-silent-night-wreath-snow);
-  stroke-width: 0.5;
-  stroke-linecap: round;
-  opacity: 0.72;
-}
-.christmas-silent-night-wreath-snow {
-  fill: var(--christmas-silent-night-wreath-snow);
-  stroke: var(--christmas-silent-night-wreath-snow-edge);
-  stroke-width: 0.25;
-}
-.christmas-silent-night-wreath-berry {
-  fill: var(--christmas-silent-night-wreath-berry);
-  stroke: var(--christmas-silent-night-wreath-berry-edge);
-  stroke-width: 0.3;
-}
-.christmas-silent-night-wreath-cone-body   { fill: var(--christmas-silent-night-wreath-cone); }
-.christmas-silent-night-wreath-cone-scales {
-  fill: none;
-  stroke: var(--christmas-silent-night-wreath-cone-scale);
-  stroke-width: 0.4;
-  stroke-linecap: round;
-}
-.christmas-silent-night-wreath-star {
-  fill: var(--christmas-silent-night-wreath-star);
-  stroke: var(--christmas-silent-night-wreath-star-edge);
-  stroke-width: 0.4;
-  stroke-linejoin: round;
-}
-.christmas-silent-night-wreath-glint {
-  fill: #FFFFFF;
-  opacity: 0.9;
-  animation: christmas-silent-night-wreath-glint 6s ease-in-out infinite alternate;
-}
-@keyframes christmas-silent-night-wreath-glint {
-  from { opacity: 0.15; }
-  to   { opacity: 0.95; }
-}
+/* gold thread: two borders, rib ticks, a diamond lattice with dots, and twelve snowflakes
+   alternating with twelve eight-point stars, all as fine lines */
+.christmas-gold-thread-sweater-gold     { fill: none; stroke: var(--christmas-gold-thread-sweater-gold); stroke-linecap: round; stroke-linejoin: round; }
+.christmas-gold-thread-sweater-gold-dot { fill: var(--christmas-gold-thread-sweater-gold); }
+.christmas-gold-thread-sweater-hair     { stroke-width: 0.42; }
 
-/* phone version */
-.christmas-silent-night-wreath-simple { display: none; }
-.christmas-silent-night-wreath-leaf { fill: var(--christmas-silent-night-wreath-back); }
-.christmas-silent-night-wreath-leaf--light { fill: var(--christmas-silent-night-wreath-mid); }
-.christmas-silent-night-wreath-simple .christmas-silent-night-wreath-body { stroke-width: 5.6; }
+/* a small bow at half past ten, edged in gold */
+.christmas-gold-thread-sweater-ribbon { fill: var(--christmas-gold-thread-sweater-bow); stroke: var(--christmas-gold-thread-sweater-gold); stroke-width: 0.5; stroke-linejoin: round; }
 
-@media (max-width: 57.81em) {
-  .christmas-silent-night-wreath-full { display: none; }
-  .christmas-silent-night-wreath-simple { display: inline; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .christmas-silent-night-frame * { animation: none !important; }
-}
-
-/* Below 925px .author__avatar is a table cell taller than the 72px photo (82px at
-   320 and 600) with the photo centred in it, so an overlay at top: 0 sat 5px above
-   the photo. Centre it on the cell instead; margin-top: -50% is half the cell's
-   width, which is the photo's height. */
-@media not all and (min-width: 57.8125em) {
-  .christmas-silent-night-frame {
-    top: 50%;
-    margin-top: -50%;
-  }
+/* the 72px photo: only the borders, snowflakes, stars and bow, drawn thicker */
+.christmas-gold-thread-sweater-fine   { display: none; }
+.christmas-gold-thread-sweater-border { stroke-width: 2; }
+.christmas-gold-thread-sweater-flake  { stroke-width: 1.9; }
+.christmas-gold-thread-sweater-star   { stroke-width: 1.6; }
+@media (min-width: 57.8125em) {
+  .christmas-gold-thread-sweater-fine   { display: inline; }
+  .christmas-gold-thread-sweater-border { stroke-width: 0.75; }
+  .christmas-gold-thread-sweater-flake  { stroke-width: 0.7; }
+  .christmas-gold-thread-sweater-star   { stroke-width: 0.55; }
 }
