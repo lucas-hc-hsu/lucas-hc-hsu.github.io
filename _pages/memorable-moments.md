@@ -39,7 +39,7 @@ author_profile: true
   </div>
   <div style="flex: 1; min-width: 300px;">
     <h3 style="margin-top: 0; color: var(--global-text-color);">Presenting Our User Simulators at TREC 2026</h3>
-    <p style="font-size: 0.8em;">I presented the work of cfdalab, the four-member team I started and led, at the TREC 2026 User Simulation Track session at NIST in Gaithersburg. I was so glad to meet two of the track organizers, Nolwenn Bernard and Marcel Gohsen!</p>
+    <p style="font-size: 0.8em;">I presented the work of cfdalab, the four-member team I started and led, at the TREC 2026 User Simulation Track session at NIST near Washington, D.C. I was so glad to meet two of the track organizers, Nolwenn Bernard and Marcel Gohsen!</p>
     <p style="font-size: 0.8em;">In the organizers' human evaluation (0 to 4, higher is more human-like), our best run scored 2.83 against 2.85 for real users when simulating whole conversations, and our four runs scored 2.50 to 2.69 against 2.75 when predicting the next user turn.</p>
     <p style="font-size: 0.8em;">Check out our technical report here! <a href="https://trec.nist.gov/pubs.html" class="btn btn--small btn--inverse" target="_blank"><i class="fas fa-external-link-alt"></i> TREC Proceedings</a></p>
   </div>
