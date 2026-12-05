@@ -10,7 +10,7 @@ redirect_from:
   - /about.html
 ---
 
-Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica.
+Hi, I'm Hung-Chun, a Research Assistant at the CFDA Lab, Academia Sinica, Taiwan.
 
 {% include phd-callout.html %}
 
