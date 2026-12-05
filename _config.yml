@@ -33,9 +33,9 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 #                  background, snowflakes falling in the side margins, a Nordic
 #                  sweater yoke of leaping reindeer, red and gold trees and a
 #                  red diamond chain around the profile photo (deep pine green
-#                  at night, pale grey-green by day, none on phones), a brick
-#                  fireplace with a slowly flickering fire, rising sparks and
-#                  glowing embers as the toggle icon (low by day, tall at
+#                  at night, pale grey-green by day, none below 830px), a
+#                  brick fireplace with a slowly flickering fire, rising sparks
+#                  and glowing embers as the toggle icon (low by day, tall at
 #                  night), gold-line accents, and Santa's sleigh drawn as a
 #                  constellation flying across the page background now and
 #                  then; dark as the default scheme if default_theme is blank.
