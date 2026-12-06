@@ -69,8 +69,10 @@ html[data-theme="dark"] .research-focus {
   --research-focus-ring: #B7C5D4;
 }
 
-/* the box is reserved from the width and height attributes (1080 x 804)
-   before anything loads */
+/* the box is reserved from the width and height attributes (1080 x 780)
+   before anything loads. The animations' titles are drawn in the videos,
+   18.5 bp on the 360 bp wide canvas (the owner's choice of 2026-12-06),
+   with 1.8 title heights of space under them; that space sets the 780. */
 .research-focus__video {
   display: block;
   width: 100%;
