@@ -6,7 +6,9 @@
    under the research-focus card (moved there on 2026-12-05):
    a red bar on the left and a light red tint behind the rocket, the sentence
    and the resume link. The red stays #990000, as it was before (the owner's
-   choice). The resume link keeps the outline look of the site's other
+   choice). The sentence is in regular weight and the rocket is drawn in
+   lines of about the same weight, not bold (the owner's choice of
+   2026-12-06). The resume link keeps the outline look of the site's other
    buttons. */
 
 .phd-callout {
@@ -16,13 +18,6 @@
   border-radius: 0 8px 8px 0;
   background: rgba(153, 0, 0, 0.07);
   color: #990000;
-  font-weight: 700;
-
-  /* phones: one weight lighter, with the smaller type there (the owner's
-     choice of 2026-12-05) */
-  @media (max-width: 37.49em) {
-    font-weight: 600;
-  }
 }
 
 html[data-theme="dark"] .phd-callout {
@@ -34,7 +29,11 @@ html[data-theme="dark"] .phd-callout {
   height: 1em;
   margin-right: 6px;
   vertical-align: -0.12em;
-  fill: currentColor;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* two classes and an element, to outrank the content links' underline (.page__content a) */
