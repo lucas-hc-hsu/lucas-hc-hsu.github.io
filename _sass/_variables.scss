@@ -178,6 +178,12 @@ $theme-toggle-reserve       : 3rem !default;
    the sidebar's sticky offset, which sets it once the sidebar pins. Keeping one
    value means the sidebar does not jump to a different gap as you scroll. */
 $content-top-gap            : 56px !default;
+/* The same gap on phones (below 37.5em, the phone breakpoint used elsewhere), where
+   the sidebar never pins, so only #main's top margin uses it. 56px left a band
+   of empty page under the masthead there. 32px (31px visible, less the
+   masthead's 1px border) was the owner's pick of 2026-12-06, from 32px, 24px
+   and 16px rendered side by side. */
+$content-top-gap-on-phones  : 32px !default;
 
 /* The layout's own left and right padding, inside the centred container. */
 $layout-inline-padding      : 1em !default;
