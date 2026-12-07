@@ -19,12 +19,6 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 
 # Seasonal Theme
 # Names the seasonal look, or leave it blank for none:
-#   halloween   -> October: pumpkin-lantern palette, a jack-o'-lantern with bats
-#                  beside the name and in the strip before the menu, a vine
-#                  border, drifting embers, a vine around the profile photo and
-#                  a haunted-window toggle icon.
-#   mid-autumn  -> September: the moon rabbit beside the name and the moonlit
-#                  strip before the menu, on the default palette.
 #   christmas   -> December: a night-blue palette (snow-white in light), a
 #                  small fir wrapped in softly twinkling fairy lights, with a
 #                  star on top and presents beneath, beside the name, a
@@ -43,22 +37,19 @@ repository               : "lucas-hc-hsu/lucas-hc-hsu.github.io"
 #                  sleigh drawn as a constellation flying across the page
 #                  background now and then; dark as the default scheme if
 #                  default_theme is blank.
-#   christmas-2024 -> the 2024 Christmas look: Christmas palette, candy-cane
-#                  borders, snowfall, Santa sleighs and the wreath, kept for
-#                  reference in its older layout.
 #   (blank)     -> the default palette (Limestone + Clay), no decorations.
 # What each name switches on is listed in _data/seasonal.yml, and the files are
-# under _sass/seasonal/<name>/ and _includes/seasonal/<name>/ (christmas-2024
-# keeps its older layout; see _sass/theme/README.md). Every theme stays in the repo,
-# so this is the only line to change. Jekyll does not reload _config.yml on its
-# own, so restart `jekyll serve` after changing it.
+# under _sass/seasonal/<name>/ and _includes/seasonal/<name>/. Only the theme in
+# season is kept in this repository; an off-season theme has to be copied back
+# in (see _sass/theme/README.md) before its name works here. Jekyll does not
+# reload _config.yml on its own, so restart `jekyll serve` after changing it.
 seasonal_theme           : christmas
 
 # Default colour scheme
 # Which scheme a visitor gets before they touch the sun/moon toggle: dark | light.
 # Anyone who has used the toggle keeps their own choice, which is remembered in
 # the browser, so this only decides the first visit. Leave it blank to fall back
-# to the seasonal behaviour (christmas and christmas-2024 dark, otherwise light).
+# to the seasonal behaviour (christmas dark, otherwise light).
 # Restart `jekyll serve` after changing it.
 default_theme            : dark
 

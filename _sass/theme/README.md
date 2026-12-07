@@ -7,32 +7,30 @@ masthead switches between them without a reload.
 
 | Files | Used when |
 |---|---|
-| `_default_light.scss`, `_default_dark.scss` | every `seasonal_theme` except `christmas-2024`. The light half is Limestone + Clay. A seasonal theme with its own palette (`halloween`, `christmas`) compiles `_sass/seasonal/<name>/_palette.scss` on top of these. |
-| `_christmas_light.scss`, `_christmas_dark.scss` | `seasonal_theme: christmas-2024` (the 2024 Christmas look) |
+| `_default_light.scss`, `_default_dark.scss` | every `seasonal_theme`. The light half is Limestone + Clay. A seasonal theme with its own palette (such as `christmas`) compiles `_sass/seasonal/<name>/_palette.scss` on top of these. |
 
 Palettes are only half of a seasonal theme. The decorations live outside this
-folder. The newer themes keep theirs under `_sass/seasonal/<name>/` and
-`_includes/seasonal/<name>/` (see "Adding a month" below). The 2024 Christmas
-theme, now `christmas-2024`, predates that layout: `_sass/_christmas.scss` holds
-the candy-cane borders, snowfall, sleighs and wreath, with their images in
-`images/christmas/`.
+folder, under `_sass/seasonal/<name>/` and `_includes/seasonal/<name>/` (see
+"Adding a month" below).
 
 ## Switching themes
 
-`seasonal_theme` in [`_config.yml`](../../_config.yml) names the theme:
-`halloween`, `mid-autumn`, `christmas`, `christmas-2024`, or blank for none.
-Only one is on at a time, and nothing switches by date: changing the look is
-that one line, plus a `jekyll serve` restart locally, because Jekyll does not
-reload `_config.yml` on its own.
+`seasonal_theme` in [`_config.yml`](../../_config.yml) names the theme, or is
+blank for none. Only one is on at a time, and nothing switches by date: changing
+the look is that one line, plus a `jekyll serve` restart locally, because Jekyll
+does not reload `_config.yml` on its own.
+
+Only the theme in season is kept in this repository. An off-season theme is
+stored outside it; to switch to one, copy its `_sass/seasonal/<name>/` and
+`_includes/seasonal/<name>/` folders back and add its entry to
+`_data/seasonal.yml` before changing `seasonal_theme`, or the build fails on
+the missing imports.
 
 `assets/css/main.scss` carries YAML front matter, so Liquid runs before Sass and
 the name is interpolated straight into the import paths. The templates read
 the theme's entry in
 [`_data/seasonal.yml`](../../_data/seasonal.yml), which lists the slots it fills
-(see `_includes/seasonal_theme`). The 2024 Christmas theme still has its own
-`{% if site.seasonal_theme == 'christmas-2024' %}` gates, because its files
-predate the slots. It was called `christmas` until December 2026, when this
-year's Christmas theme was built in the slot layout and took the name.
+(see `_includes/seasonal_theme`).
 
 ## Adding a month
 
@@ -57,7 +55,7 @@ is in `_sass/_seasonal.scss`. A theme without a title mark still gets an empty
 box of the mark's size there, because the masthead's heights and the widths at
 which the menu folds were tuned with the mark in place.
 
-Two rules learned building `halloween`:
+Three rules learned building the October theme:
 
 - An include that lands inside the site-name link or the toggle icon must emit no
   whitespace outside its markup. A newline there renders as a space and shifts
@@ -69,11 +67,11 @@ Two rules learned building `halloween`:
   for anything a visitor has to click. Without them an unstyled SVG renders as
   a large black shape.
 - Prefix every class, keyframe and SVG id with the theme's name. The parts of
-  `halloween` came from different candidate designs and share one page.
+  one theme can come from different candidate designs and share one page.
 
 Two traps for whoever writes the next decorations partial:
 
-- Some rules that started in `_sass/_christmas.scss` are needed all year and were
+- Some rules that started in the 2024 Christmas stylesheet are needed all year and were
   moved upstream on purpose (`html { background: none }` in `_sass/_reset.scss`,
   the dark-mode GitHub icon colour in `_sass/_utilities.scss`). Do not pull them
   back into a seasonal file. The guide linked above explains why each one matters.

@@ -23,10 +23,9 @@ sidebar behaviour and the seasonal artwork are all local.
 `_config.yml` carries the switches:
 
 - `default_theme` — the colour scheme a first-time visitor gets, `dark` or `light`.
-- `seasonal_theme` — the seasonal look by name: `halloween`, `mid-autumn`,
-  `christmas`, `christmas-2024` (the 2024 look), or blank for none. Every
-  theme stays in the repo, so this is the only line to change;
-  `_data/seasonal.yml` lists what each one switches on.
+- `seasonal_theme` — the seasonal look by name (`christmas` in December), or
+  blank for none. Only the theme in season is kept in this repository;
+  `_data/seasonal.yml` lists what it switches on.
 
 `_sass/theme/README.md` has the twelve-month seasonal plan.
 
