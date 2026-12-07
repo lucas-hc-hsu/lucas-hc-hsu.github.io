@@ -27,8 +27,6 @@ sidebar behaviour and the seasonal artwork are all local.
   blank for none. Only the theme in season is kept in this repository;
   `_data/seasonal.yml` lists what it switches on.
 
-`_sass/theme/README.md` has the twelve-month seasonal plan.
-
 **Jekyll does not reload `_config.yml`. Restart the server after changing it.**
 
 ## Keeping it light on slow connections
