@@ -14,6 +14,10 @@
 {% assign seasonal = site.data.seasonal[site.seasonal_theme] %}
 @import "vendor/breakpoint/breakpoint"; // media query mixins
 @import "variables";
+{% if site.font_scheme == "newspaper" %}
+@import "font-scheme-newspaper-font-faces";  // the web fonts in assets/fonts/
+@import "font-scheme-newspaper";  // fonts and sizes per position; also resets the font variables, so it comes right after them
+{% endif %}
 @import "theme/default_light";    // Default Light Theme (Limestone + Clay)
 @import "theme/default_dark";     // Default Dark Theme
 {% if seasonal.palette %}

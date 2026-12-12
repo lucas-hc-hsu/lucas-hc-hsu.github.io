@@ -1,0 +1,178 @@
+/* ==========================================================================
+   FONT SCHEME: NEWSPAPER (customised)
+
+   Switched on by `font_scheme: newspaper` in _config.yml. With any other value
+   main.scss does not import this file, and the site keeps the fonts it had
+   before 2026-12-12: the system font stack in _variables.scss, at the sizes
+   set by each rule. Those original rules are not edited anywhere, so this
+   switch is the backup of the earlier settings.
+
+   The settings, as chosen in the font preview on 2026-12-12 (GMT+8):
+
+     position                        font             size
+     site name                       Newsreader       110%
+     navigation                      Crimson Pro      105%
+     page title                      Source Serif 4    90%
+     section headings                Source Serif 4   100%
+     body text                       Source Serif 4    90%
+     paper and position titles       EB Garamond      100%
+     authors and venues              Newsreader       100%
+     dates                           Newsreader        90%
+     buttons and labels              Newsreader        90%
+     sidebar name                    Newsreader        95%
+     sidebar text                    Newsreader        90%
+     footer                          Source Serif 4   100%
+
+   The fonts are served from assets/fonts/ (the @font-face rules are in
+   _font-scheme-newspaper-font-faces.scss, written by
+   _web_fonts/download_web_fonts.py), so no page loads anything from Google.
+
+   How the sizes work. Each percentage scales a position's size under the
+   original CSS. Body text is scaled on <body>, so every size that inherits
+   through em follows it. Every other position gets an explicit size: its
+   original size relative to the root (rem), times its percentage, so it does
+   not also take on the body's scale. Positions whose original size is in px
+   stay in px. The original ratios were measured on a production build of every
+   page at 18 widths from 360px to 1920px. Text that belongs to no position
+   (other headings, tables, forms) takes the body font.
+   ========================================================================== */
+
+$font-newsreader     : "Newsreader", Georgia, "Times New Roman", serif;
+$font-crimson-pro    : "Crimson Pro", Georgia, "Times New Roman", serif;
+$font-source-serif-4 : "Source Serif 4", Georgia, "Times New Roman", serif;
+$font-eb-garamond    : "EB Garamond", Georgia, "Times New Roman", serif;
+
+/* Every rule that named the system stack now names the body font. This file is
+   imported right after _variables.scss, so the partials after it compile with
+   these values. Captions keep $serif and code keeps $monospace. */
+$sans-serif          : $font-source-serif-4;
+$sans-serif-narrow   : $font-source-serif-4;
+$global-font-family  : $font-source-serif-4;
+$header-font-family  : $font-source-serif-4;
+
+/* Body text, 90% */
+body {
+  font-family: $font-source-serif-4 !important;
+  font-size: 0.9rem;
+}
+
+/* Site name, 110% */
+li.masthead__menu-item--lg > a {
+  font-family: $font-newsreader !important;
+  font-size: 1.1rem !important;
+}
+
+/* Navigation, 105% */
+li.masthead__menu-item:not(.masthead__menu-item--lg):not(#theme-toggle) > a {
+  font-family: $font-crimson-pro !important;
+  font-size: 1.05rem !important;
+}
+
+/* Page title, 90% */
+.page__title {
+  font-family: $font-source-serif-4 !important;
+  font-size: calc(1.563rem * 0.9) !important;
+}
+
+/* Section headings, 100% */
+.page__content h2,
+.research-focus__title,
+div[style*="font-size: 24px"][style*="font-weight: bold"],
+div[style*="font-size: 18px"][style*="font-weight: 600"] {
+  font-family: $font-source-serif-4 !important;
+}
+.page__content h2 { font-size: 1.25rem !important; }
+.research-focus__title { font-size: 1rem !important; }
+
+/* Paper and position titles, 100% */
+.publication-content h3,
+p[style*="font-weight: 550"],
+span[style*="font-weight: 550"],
+li > div[style*="font-weight: 500"] {
+  font-family: $font-eb-garamond !important;
+}
+.publication-content h3,
+p[style*="font-weight: 550"],
+span[style*="font-weight: 550"] { font-size: 1rem !important; }
+
+/* Authors and venues, 100% */
+p[style*="font-size: 0.85em"],
+.publication-content > p[style*="font-size: 0.9em"],
+.publication-meta,
+div[style*="font-size: 13px"],
+div[style*="font-size: 0.8em"][style*="opacity"] {
+  font-family: $font-newsreader !important;
+}
+p[style*="font-size: 0.85em"] { font-size: 0.85rem !important; }
+.publication-content > p[style*="font-size: 0.9em"],
+.publication-meta { font-size: 0.9rem !important; }
+div[style*="font-size: 0.8em"][style*="opacity"] { font-size: 0.8rem !important; }
+
+/* Dates, 90% */
+.news-date,
+span[style*="font-style: italic"][style*="font-size: 0.8em"] {
+  font-family: $font-newsreader !important;
+}
+.news-date { font-size: calc(0.9rem * 0.9) !important; }
+span[style*="font-style: italic"][style*="font-size: 0.8em"] { font-size: calc(0.8rem * 0.9) !important; }
+
+/* Buttons and labels, 90% */
+.btn,
+.publication-button,
+.phd-callout__resume,
+a[style*="border-radius: 3px"],
+#toggleButton,
+.slides-facade__label {
+  font-family: $font-newsreader !important;
+}
+.btn { font-size: calc(0.75rem * 0.9) !important; }
+.btn.btn--small { font-size: calc(0.55rem * 0.9) !important; }
+@include breakpoint(max-width ($small - 1px)) {
+  .author__contact-buttons-mobile .btn { font-size: calc(0.7rem * 0.9) !important; }
+}
+.publication-button { font-size: calc(0.7rem * 0.9) !important; }
+.phd-callout__resume { font-size: calc(0.74rem * 0.9) !important; }
+a[style*="border-radius: 3px"] { font-size: calc(0.7rem * 0.9) !important; }
+/* the "View Slides" links on /talks/ sit inside the 0.8em venue and date line */
+div[style*="font-size: 0.8em"][style*="opacity"] a[style*="border-radius: 3px"] { font-size: calc(0.56rem * 0.9) !important; }
+#toggleButton { font-size: calc(12px * 0.9) !important; }
+.slides-facade__label { font-size: calc(0.8rem * 0.9) !important; }
+
+/* Sidebar name, 95%. The name stays on one line by shrinking with the sidebar
+   column (min with 9cqw, see _sidebar.scss); the 95% applies to that size. */
+.author__name {
+  font-family: $font-newsreader !important;
+  font-size: calc(1rem * 0.95) !important;
+}
+@supports (container-type: inline-size) {
+  .author__name { font-size: calc(min(1rem, 9cqw) * 0.95) !important; }
+}
+
+/* Sidebar text, 90% */
+.author__bio,
+.author__urls-wrapper,
+.author__urls li {
+  font-family: $font-newsreader !important;
+}
+.author__bio { font-size: calc(0.75rem * 0.9) !important; }
+.author__urls-wrapper { font-size: calc(1rem * 0.9) !important; }
+.author__urls li { font-size: calc(0.75rem * 0.9) !important; }
+
+/* Footer, 100% */
+.page__footer footer,
+.page__footer-copyright,
+.page__footer-follow li {
+  font-family: $font-source-serif-4 !important;
+}
+.page__footer footer { font-size: 1rem !important; }
+.page__footer-copyright { font-size: 0.6875rem !important; }
+.page__footer-follow li { font-size: 0.75rem !important; }
+
+/* News on the homepage: the date column is 5em of the list's text, which is
+   now 90% as large, and Newsreader's figures are wider than the system font's,
+   so the stock 0.75em gap left 18px between "May 2026" and its text instead of
+   22px. 1.25em gives 25px at 1280px wide. The page's own <style> sets the
+   stock gap after main.css, hence the extra .page__content. */
+.page__content .news-section ul li {
+  column-gap: 1.25em;
+}
