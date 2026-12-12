@@ -11,6 +11,7 @@ image_video: 'pub-ikat.mp4'
 image_width: 1280
 image_height: 960
 paperurl: 'https://trec.nist.gov/pubs/trec34/papers/cfdalab.ikat.pdf'
+paper_label: 'TREC Proceedings'
 featured: true
 ---
 
