@@ -53,6 +53,16 @@ seasonal_theme           : christmas
 # Restart `jekyll serve` after changing it.
 default_theme            : dark
 
+# Fonts
+#   newspaper -> serif web fonts served from assets/fonts/, set per position (site name,
+#                navigation, headings, body text, paper titles, dates, buttons,
+#                sidebar, footer); the fonts and sizes are listed at the top of
+#                _sass/_font-scheme-newspaper.scss.
+#   (blank)   -> the original fonts, as before 2026-12-12: the system font stack
+#                at the original sizes (any value other than newspaper does the same).
+# Restart `jekyll serve` after changing it.
+font_scheme              : newspaper
+
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html
