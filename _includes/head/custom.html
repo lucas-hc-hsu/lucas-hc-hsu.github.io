@@ -27,6 +27,14 @@
      font it asks for was refused by CORS: every Academicons glyph rendered as a
      tofu box. main.css has always used relative_url; this now matches. -->
 <link rel="stylesheet" href="{{ '/assets/css/academicons.css' | relative_url }}?v={{ site.time | date: '%s' }}"/>
+{% if site.font_scheme == "newspaper" %}
+<!-- font_scheme: newspaper serves its fonts from assets/fonts/. These two are on
+     every page at every width (body text, and the site name in the masthead), so
+     they are fetched alongside main.css rather than after it; the rest load when
+     a page needs them. crossorigin is required for font preloads, same-origin or not. -->
+<link rel="preload" href="{{ '/assets/fonts/source-serif-4/source-serif-4-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/newsreader/newsreader-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+{% endif %}
 
 
 {% comment %}
