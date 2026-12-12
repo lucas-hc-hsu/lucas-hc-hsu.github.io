@@ -10,7 +10,7 @@
    The settings, as chosen in the font preview on 2026-12-12 (GMT+8):
 
      position                        font             size
-     site name                       Newsreader       110%
+     site name                       Newsreader       100%
      navigation                      Crimson Pro      105%
      page title                      Source Serif 4    90%
      section headings                Source Serif 4   100%
@@ -56,10 +56,10 @@ body {
   font-size: 0.9rem;
 }
 
-/* Site name, 110% */
+/* Site name, 100% (set explicitly, or it would take on the body's 90%) */
 li.masthead__menu-item--lg > a {
   font-family: $font-newsreader !important;
-  font-size: 1.1rem !important;
+  font-size: 1rem !important;
 }
 
 /* Navigation, 105% */
