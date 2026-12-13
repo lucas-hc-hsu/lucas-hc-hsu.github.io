@@ -7,12 +7,31 @@
     var umami = {
       scriptUrl: {{ site.analytics.umami.script_url | jsonify }},
       websiteId: {{ site.analytics.umami.website_id | jsonify }},
-      hostname: {{ site.analytics.umami.hostname | jsonify }}
+      hostname: {{ site.analytics.umami.hostname | jsonify }},
+      gatewayOrigin: {{ site.analytics.umami.gateway_origin | jsonify }}
     };
     var ownerStorageKey = 'site_owner';
 
     /* Count the live site only. Local previews never contact Umami. */
     if (location.hostname !== umami.hostname) { return; }
+
+    /* Open the connections to Umami now, while the page is still loading, so Umami's script
+       and the page view go out sooner once the page has loaded. Skipped for visitors who send
+       Do Not Track: Umami records nothing for them. */
+    var doNotTrack = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+    if (!(doNotTrack === 1 || doNotTrack === '1' || doNotTrack === 'yes')) {
+      var preconnect = function(origin, anonymous) {
+        var link = document.createElement('link');
+        link.rel = 'preconnect';
+        link.href = origin;
+        /* Must match how each request is made, or the browser opens a second connection:
+           the script tag is a credentialed request, the page view an anonymous fetch. */
+        if (anonymous) { link.crossOrigin = 'anonymous'; }
+        document.head.appendChild(link);
+      };
+      preconnect(umami.scriptUrl.split('/').slice(0, 3).join('/'), false);
+      preconnect(umami.gatewayOrigin, true);
+    }
 
     /* ?owner marks this browser as the site owner and ?owner=off unmarks it. The parameter is
        then dropped from the address bar before Umami loads, so the view is recorded without it. */
