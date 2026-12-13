@@ -174,7 +174,9 @@ atom_feed:
 
 
 # SEO Related
-google_site_verification :
+# Search Console's HTML-tag token: a second ownership proof next to google53fed944005ba0a8.html.
+# Public by design, it is in every page.
+google_site_verification : "Qp8gvyidjejyPXKS-fax3n4FWWdRFWMGBMoBHierLy4"
 bing_site_verification   :
 alexa_site_verification  :
 yandex_site_verification :
@@ -293,6 +295,11 @@ defaults:
   # The Threads short link (threads.html, a static redirect) stays out of sitemap.xml
   - scope:
       path: "threads.html"
+    values:
+      sitemap: false
+  # So does Search Console's verification file, which is not a page
+  - scope:
+      path: "google53fed944005ba0a8.html"
     values:
       sitemap: false
   # _posts
