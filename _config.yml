@@ -297,6 +297,11 @@ defaults:
       path: "threads.html"
     values:
       sitemap: false
+  # So does the GitHub profile short link (github_README.html, a static redirect)
+  - scope:
+      path: "github_README.html"
+    values:
+      sitemap: false
   # So does Search Console's verification file, which is not a page
   - scope:
       path: "google53fed944005ba0a8.html"
