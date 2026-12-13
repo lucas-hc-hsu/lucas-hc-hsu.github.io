@@ -33,26 +33,71 @@
       preconnect(umami.gatewayOrigin, true);
     }
 
-    /* ?owner marks this browser as the site owner and ?owner=off unmarks it. The parameter is
-       then dropped from the address bar before Umami loads, so the view is recorded without it. */
-    try {
-      var params = new URLSearchParams(location.search);
-      if (params.has('owner')) {
-        try {
-          if (params.get('owner') === 'off') {
-            localStorage.removeItem(ownerStorageKey);
-          } else {
-            localStorage.setItem(ownerStorageKey, '1');
-          }
-        } catch (e) {}
-        params.delete('owner');
-        var query = params.toString();
-        history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+    /* Parameters for the statistics only, taken out of the address bar before Umami loads:
+       ?owner marks this browser as the site owner (?owner=off unmarks it), and utm_* say where
+       a visitor came from (for example /threads forwards here with utm_source=threads). The
+       other parameters are kept exactly as written. */
+    var ownerParameter = null;
+    var ownerValue = '';
+    var campaignParameters = [];
+    var keptParameters = [];
+    var queryParts = location.search.replace(/^\?/, '').split('&');
+    for (var i = 0; i < queryParts.length; i++) {
+      var part = queryParts[i];
+      if (!part) { continue; }
+      var separator = part.indexOf('=');
+      var name = separator < 0 ? part : part.slice(0, separator);
+      var value = separator < 0 ? '' : part.slice(separator + 1);
+      try { name = decodeURIComponent(name.replace(/\+/g, ' ')); } catch (e) {}
+      if (name === 'owner') {
+        ownerParameter = part;
+        try { ownerValue = decodeURIComponent(value.replace(/\+/g, ' ')); } catch (e) { ownerValue = value; }
+      } else if (name.indexOf('utm_') === 0) {
+        campaignParameters.push(part);
+      } else {
+        keptParameters.push(part);
       }
-    } catch (e) {}
+    }
+    var addressBarCleaned = false;
+    if (ownerParameter !== null || campaignParameters.length) {
+      try {
+        history.replaceState(history.state, '',
+          location.pathname + (keptParameters.length ? '?' + keptParameters.join('&') : '') + location.hash);
+        addressBarCleaned = true;
+      } catch (e) {}
+    }
+    if (ownerParameter !== null) {
+      try {
+        if (ownerValue === 'off') {
+          localStorage.removeItem(ownerStorageKey);
+        } else {
+          localStorage.setItem(ownerStorageKey, '1');
+        }
+      } catch (e) {}
+    }
 
     var isOwner = false;
     try { isOwner = localStorage.getItem(ownerStorageKey) === '1'; } catch (e) {}
+
+    /* Umami calls this before sending anything. The first page view gets the utm_* parameters
+       back, so Umami still knows the source (only when they were taken out; otherwise Umami
+       already sees them). Its referrer is dropped when it is this site itself (the /threads
+       forward). It must always return the payload: anything else stops the event from being
+       sent. */
+    var campaignPageViewPending = campaignParameters.length > 0 && addressBarCleaned;
+    window.siteUmamiBeforeSend = function(type, payload) {
+      if (campaignPageViewPending && type === 'event' && payload && !payload.name && payload.url) {
+        campaignPageViewPending = false;
+        var hashStart = payload.url.indexOf('#');
+        var base = hashStart < 0 ? payload.url : payload.url.slice(0, hashStart);
+        var hash = hashStart < 0 ? '' : payload.url.slice(hashStart);
+        payload.url = base + (base.indexOf('?') < 0 ? '?' : '&') + campaignParameters.join('&') + hash;
+        if (payload.referrer && (payload.referrer.charAt(0) === '/' || payload.referrer.indexOf(location.origin) === 0)) {
+          payload.referrer = '';
+        }
+      }
+      return payload;
+    };
 
     function loadUmami() {
       var script = document.createElement('script');
@@ -62,6 +107,7 @@
       script.setAttribute('data-domains', umami.hostname);
       script.setAttribute('data-do-not-track', 'true');
       if (isOwner) { script.setAttribute('data-tag', 'owner'); }
+      if (campaignPageViewPending) { script.setAttribute('data-before-send', 'siteUmamiBeforeSend'); }
       document.head.appendChild(script);
     }
 
