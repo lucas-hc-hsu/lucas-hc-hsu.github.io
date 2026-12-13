@@ -198,9 +198,17 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "false" # false (default), "google", "google-universal", "google-analytics-4", "custom"
+  provider               :  "custom" # false (default), "google", "google-universal", "google-analytics-4", "custom"
   google:
     tracking_id          :
+  # Umami Cloud, cookieless. "custom" above loads it through
+  # _includes/analytics-providers/custom.html, after the page has finished loading.
+  umami:
+    script_url           : "https://cloud.umami.is/script.js"
+    website_id           : "faca6152-abe7-4462-9076-8613b2a94c86" # public by design, it is in every page
+    # Counted only on this hostname. A literal on purpose: `jekyll serve` rewrites site.url to
+    # http://localhost:4000, so a hostname taken from site.url would count the local preview.
+    hostname             : "lucas-hc-hsu.github.io"
 
 
 # Reading Files
