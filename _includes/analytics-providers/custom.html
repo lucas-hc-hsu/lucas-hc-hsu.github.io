@@ -33,25 +33,34 @@
       preconnect(umami.gatewayOrigin, true);
     }
 
-    /* Parameters for the statistics only, taken out of the address bar before Umami loads:
-       ?owner marks this browser as the site owner (?owner=off unmarks it), and utm_* say where
-       a visitor came from (for example /threads forwards here with utm_source=threads). The
-       other parameters are kept exactly as written. */
+    /* Parameters taken out of the address bar before Umami loads: ?owner marks this browser as
+       the site owner (?owner=off unmarks it); utm_* say where a visitor came from (for example
+       /threads forwards here with utm_source=threads) and are handed to Umami below; fbclid,
+       which Meta appends to links clicked on Facebook, Instagram and Threads, is dropped and
+       never reaches Umami. The other parameters are kept exactly as written. */
+    var clickIdentifierName = 'fbclid';
+    function parameterName(part) {
+      var separator = part.indexOf('=');
+      var name = separator < 0 ? part : part.slice(0, separator);
+      try { name = decodeURIComponent(name.replace(/\+/g, ' ')); } catch (e) {}
+      return name;
+    }
     var ownerParameter = null;
     var ownerValue = '';
+    var clickIdentifierSeen = false;
     var campaignParameters = [];
     var keptParameters = [];
     var queryParts = location.search.replace(/^\?/, '').split('&');
     for (var i = 0; i < queryParts.length; i++) {
       var part = queryParts[i];
       if (!part) { continue; }
-      var separator = part.indexOf('=');
-      var name = separator < 0 ? part : part.slice(0, separator);
-      var value = separator < 0 ? '' : part.slice(separator + 1);
-      try { name = decodeURIComponent(name.replace(/\+/g, ' ')); } catch (e) {}
+      var name = parameterName(part);
       if (name === 'owner') {
         ownerParameter = part;
+        var value = part.indexOf('=') < 0 ? '' : part.slice(part.indexOf('=') + 1);
         try { ownerValue = decodeURIComponent(value.replace(/\+/g, ' ')); } catch (e) { ownerValue = value; }
+      } else if (name === clickIdentifierName) {
+        clickIdentifierSeen = true;
       } else if (name.indexOf('utm_') === 0) {
         campaignParameters.push(part);
       } else {
@@ -59,7 +68,7 @@
       }
     }
     var addressBarCleaned = false;
-    if (ownerParameter !== null || campaignParameters.length) {
+    if (ownerParameter !== null || clickIdentifierSeen || campaignParameters.length) {
       try {
         history.replaceState(history.state, '',
           location.pathname + (keptParameters.length ? '?' + keptParameters.join('&') : '') + location.hash);
@@ -82,10 +91,29 @@
     /* Umami calls this before sending anything. The first page view gets the utm_* parameters
        back, so Umami still knows the source (only when they were taken out; otherwise Umami
        already sees them). Its referrer is dropped when it is this site itself (the /threads
-       forward). It must always return the payload: anything else stops the event from being
-       sent. */
+       forward). If the address bar could not be cleaned, fbclid is taken out of every URL sent,
+       including the referrer, which Umami builds from the previous address on a pushState.
+       It must always return the payload: anything else stops the event from being sent. */
     var campaignPageViewPending = campaignParameters.length > 0 && addressBarCleaned;
+    var clickIdentifierStillInAddressBar = clickIdentifierSeen && !addressBarCleaned;
+    function withoutClickIdentifier(url) {
+      var hashStart = url.indexOf('#');
+      var beforeHash = hashStart < 0 ? url : url.slice(0, hashStart);
+      var queryStart = beforeHash.indexOf('?');
+      if (queryStart < 0) { return url; }
+      var kept = [];
+      var parts = beforeHash.slice(queryStart + 1).split('&');
+      for (var j = 0; j < parts.length; j++) {
+        if (parts[j] && parameterName(parts[j]) !== clickIdentifierName) { kept.push(parts[j]); }
+      }
+      return beforeHash.slice(0, queryStart) + (kept.length ? '?' + kept.join('&') : '') +
+        (hashStart < 0 ? '' : url.slice(hashStart));
+    }
     window.siteUmamiBeforeSend = function(type, payload) {
+      if (clickIdentifierStillInAddressBar && payload) {
+        if (typeof payload.url === 'string') { payload.url = withoutClickIdentifier(payload.url); }
+        if (typeof payload.referrer === 'string') { payload.referrer = withoutClickIdentifier(payload.referrer); }
+      }
       if (campaignPageViewPending && type === 'event' && payload && !payload.name && payload.url) {
         campaignPageViewPending = false;
         var hashStart = payload.url.indexOf('#');
@@ -107,7 +135,9 @@
       script.setAttribute('data-domains', umami.hostname);
       script.setAttribute('data-do-not-track', 'true');
       if (isOwner) { script.setAttribute('data-tag', 'owner'); }
-      if (campaignPageViewPending) { script.setAttribute('data-before-send', 'siteUmamiBeforeSend'); }
+      if (campaignPageViewPending || clickIdentifierStillInAddressBar) {
+        script.setAttribute('data-before-send', 'siteUmamiBeforeSend');
+      }
       document.head.appendChild(script);
     }
 
