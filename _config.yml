@@ -290,6 +290,11 @@ collections:
 
 # These settings control how pages and collections are included in the site
 defaults:
+  # The Threads short link (threads.html, a static redirect) stays out of sitemap.xml
+  - scope:
+      path: "threads.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
