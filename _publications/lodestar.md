@@ -1,5 +1,5 @@
 ---
-title: "LODESTAR: Trustworthy Entropy Is Navigated, Not Merely Measured"
+title: "LODESTAR: Directed Entropy for Retrieval-Augmented Answer Selection with a Frozen LLM under Misleading Passages"
 collection: publications
 category: preprints
 permalink: /publication/lodestar
