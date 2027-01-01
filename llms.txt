@@ -16,7 +16,7 @@ Hung-Chun is actively seeking Ph.D. opportunities in the United States.
 
 ## Publications
 
-- [LODESTAR: Trustworthy Entropy Is Navigated, Not Merely Measured](https://lucas-hc-hsu.github.io/publication/lodestar): arXiv preprint, 2026, https://arxiv.org/abs/2608.11922
+- [LODESTAR: Directed Entropy for Retrieval-Augmented Answer Selection with a Frozen LLM under Misleading Passages](https://lucas-hc-hsu.github.io/publication/lodestar): arXiv preprint, 2026, https://arxiv.org/abs/2608.11922
 - [CFDA & CLIP at TREC iKAT 2025: Enhancing Personalized Conversational Search via Query Reformulation and Rank Fusion](https://lucas-hc-hsu.github.io/publication/trec-ikat-2025): TREC 2025, https://trec.nist.gov/pubs/trec34/papers/cfdalab.ikat.pdf
 - [Test-Time Scaling Strategies for Generative Retrieval in Multimodal Conversational Recommendations](https://lucas-hc-hsu.github.io/publication/test-time-scaling): arXiv preprint, 2025, https://www.arxiv.org/abs/2508.18132
 - [FlashGAN: Framework of Localized Node Augmentation via Semi-supervised Learning in Heterogeneous Graphs with Generative Adversarial Network](https://lucas-hc-hsu.github.io/publication/flashgan): arXiv preprint, 2024, https://arxiv.org/pdf/2312.06519
